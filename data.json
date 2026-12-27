@@ -1,0 +1,116 @@
+{
+  "name": "Jamia Masjid",
+  "location": "Madiwala, Bengaluru, Karnataka",
+  "address": "Jamia Masjid, Madiwala, Bengaluru, Karnataka 560068",
+  "mapQuery": "Jamia Masjid Madiwala Bangalore",
+  "prayers": {
+    "Fajr": {
+      "azan": "5:15 AM",
+      "jamaat": "5:45 AM"
+    },
+    "Dhuhr": {
+      "azan": "1:00 PM",
+      "jamaat": "1:30 PM"
+    },
+    "Asr": {
+      "azan": "4:30 PM",
+      "jamaat": "4:45 PM"
+    },
+    "Maghrib": {
+      "azan": "5:54 PM",
+      "jamaat": "5:56 PM"
+    },
+    "Isha": {
+      "azan": "8:15 PM",
+      "jamaat": "8:30 PM"
+    }
+  },
+  "jumuah": {
+    "azan": "12:30 PM",
+    "jamaat": "2:00 PM"
+  },
+  "sehriEnds": "5:15 AM",
+  "iftar": "5:54 PM",
+  "extras": [
+    "Jumu'ah Azaan: 12:30 PM",
+    "Jumu'ah Jamaat: 2:00 PM",
+    "Eid Namaz: announced before Eid"
+  ],
+  "notices": [],
+  "phoneShow": "+91 94483 82786",
+  "whatsappShow": "+91 80955 39792",
+  "email": "info@example.com",
+  "imam": "Mufti Salman Qasmi",
+  "upi": "jamiamasjid@upi",
+  "upiName": "Jamia Masjid Madiwala",
+  "bank": {
+    "name": "Jamia Masjid Madiwala",
+    "bank": "Union Bank of India",
+    "branch": "Madiwala",
+    "no": "520101029941047",
+    "ifsc": "UBIN0912280"
+  },
+  "qrImage": "",
+  "qrVer": "",
+  "facilities": [
+    [
+      "🕌",
+      "Five Daily Prayers",
+      "With jamaat, men's section"
+    ],
+    [
+      "👩",
+      "Ladies Section",
+      "Separate prayer area for women"
+    ],
+    [
+      "🚿",
+      "Wudu Khana",
+      "Clean wudu and washroom facilities"
+    ],
+    [
+      "📖",
+      "Quran Classes",
+      "For children and adults"
+    ],
+    [
+      "🎓",
+      "Madrasa",
+      "Islamic education for kids"
+    ],
+    [
+      "🕊️",
+      "Janazah Services",
+      "Ghusl and janazah support"
+    ],
+    [
+      "❄️",
+      "Jumu'ah Khutba",
+      "Weekly Friday sermon"
+    ],
+    [
+      "🍲",
+      "Iftar & Community Meals",
+      "During Ramadan"
+    ],
+    [
+      "🅿️",
+      "Parking",
+      "Space for two and four wheelers"
+    ],
+    [
+      "🤝",
+      "Zakat & Welfare",
+      "Support for those in need"
+    ]
+  ],
+  "ramadanTable": [],
+  "hijriOffset": 0,
+  "photoVer": "",
+  "admin": {
+    "user": "admin",
+    "salt": "i1M13qeWcxMqBvq+DI8dQA==",
+    "hash": "EcmVey6uA1uoahOILJWUhrnkfx7t6hTrBT05lVBRBWA=",
+    "iter": 150000
+  }
+}
