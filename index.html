@@ -260,13 +260,88 @@ footer .ar{color:#1f63d6}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .card,.nextbox,.big,.chip,.hijri-pill,.photo,nav .wrap{background:rgba(255,255,255,.92)}
 }
+
+/* ===== Announcements ===== */
+.notices{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.notice h3{font-size:1.3rem;color:var(--green)}
+.notice p{white-space:pre-line;color:var(--muted);font-size:.95rem;margin-top:6px}
+
+/* ===== Admin (kept plain and readable on purpose) ===== */
+.adm{color:var(--muted);font-size:.8rem;text-decoration:none;opacity:.75}
+.adm:hover{opacity:1;color:#1f63d6}
+footer p.adl{margin-top:8px}
+
+#adminBar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:150;display:flex;gap:8px;align-items:center;
+  padding:8px 10px 8px 16px;border-radius:999px;color:#10264d;font-weight:600;font-size:.85rem;
+  background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(255,255,255,.7));border:1px solid #fff;
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 12px 34px rgba(20,60,140,.3)}
+.ab{border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:600;font-size:.88rem;cursor:pointer;transition:filter .2s,transform .15s}
+.ab:hover{filter:brightness(1.07)} .ab:active{transform:scale(.97)} .ab:disabled{opacity:.55;cursor:wait}
+.ab.p{background:linear-gradient(145deg,#5aa6ff,#2f6fe0);color:#fff}
+.ab.s{background:#e6efff;color:#1f63d6}
+.ab.d{background:#ffe9e9;color:#c0392b}
+.ab.big2{padding:14px 28px;font-size:1rem}
+
+.ov{position:fixed;inset:0;z-index:200;display:none;padding:14px;overflow:auto;background:rgba(10,30,70,.5);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.ov.show{display:flex}
+.box2{width:100%;max-width:760px;margin:auto;background:#f6faff;color:#10264d;border-radius:24px;box-shadow:0 30px 80px rgba(10,30,70,.45);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;line-height:1.5}
+.box2.login{max-width:400px;padding:26px 22px}
+.box2.login h3{font-size:1.7rem;color:#0d2f66;margin-bottom:2px}
+.box2 input,.box2 textarea,.box2 select{width:100%;padding:10px 12px;border:1px solid #c9d8f2;border-radius:12px;font:inherit;font-size:16px;background:#fff;color:#10264d}
+.box2 input:focus,.box2 textarea:focus,.box2 select:focus{outline:2px solid #5aa6ff;border-color:#5aa6ff}
+.box2 input.bad{border-color:#d33;background:#fff3f3}
+.box2 textarea{resize:vertical}
+.fl{display:block;margin-top:10px;text-align:left}
+.fl span{display:block;font-size:.78rem;color:#5b6f94;margin-bottom:4px;font-weight:600}
+.hint{font-size:.82rem;color:#5b6f94;margin-top:8px}
+.row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;justify-content:flex-end}
+.pmsg{min-height:0;margin:0 18px;font-size:.88rem;font-weight:600;border-radius:12px;padding:0}
+.pmsg:not(:empty){padding:10px 14px;margin-top:10px;background:#eef3fb}
+.pmsg.ok{background:#e4f7ea;color:#1c6b3a} .pmsg.err{background:#ffe9e9;color:#b02a1f}
+.box2.login .pmsg{margin:6px 0 0}
+
+.panel .ahead{position:sticky;top:0;z-index:3;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:14px 18px;
+  background:#f6faff;border-bottom:1px solid #dbe7fa;border-radius:24px 24px 0 0}
+.panel .ahead b{font-size:1.1rem;color:#0d2f66}
+.grow{flex:1}
+.panel details{background:#fff;border:1px solid #dbe7fa;border-radius:16px;margin:12px 18px}
+.panel summary{padding:14px 16px;font-weight:700;cursor:pointer;color:#0d2f66;list-style-position:inside}
+.panel .in{padding:0 16px 16px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;align-items:center;margin-top:8px}
+.g3.gh{font-size:.75rem;font-weight:700;color:#5b6f94;margin-top:0}
+.g3 .pn{font-weight:600;font-size:.9rem}
+.lr{display:grid;gap:8px;align-items:center;margin-bottom:10px;padding-bottom:10px;border-bottom:1px dashed #dbe7fa}
+.lr.fr{grid-template-columns:56px 1fr 1.4fr 40px}
+.lr.nr{grid-template-columns:1fr 40px}
+.lr.nr textarea{grid-column:1}
+.lr.nr input{grid-column:1}
+.lr.nr .x{grid-column:2;grid-row:1 / span 2}
+.lr .ic{text-align:center;padding:10px 4px}
+.x{border:0;background:#ffe9e9;color:#c0392b;border-radius:10px;height:40px;cursor:pointer;font-size:1rem}
+.prev{display:block;max-width:100%;max-height:220px;border-radius:14px;margin-top:10px;object-fit:cover}
+.afoot{padding:6px 18px 22px;text-align:center}
+
+@media(max-width:720px){
+  .g2{grid-template-columns:1fr}
+  .g3{grid-template-columns:1fr 1fr}
+  .g3 .pn{grid-column:1 / -1;margin-top:6px}
+  .g3.gh div:first-child{display:none}
+  .lr.fr{grid-template-columns:52px 1fr 40px}
+  .lr.fr input:nth-child(3){grid-column:1 / 3}
+  .lr.fr .x{grid-column:3;grid-row:1}
+  #adminBar{width:calc(100% - 24px);justify-content:space-between}
+  .ov{padding:8px}
+}
 </style>
 </head>
 <body>
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="#top">Jamia Masjid</a>
+    <a class="brand" href="#top" id="navBrand">Jamia Masjid</a>
     <div class="links">
       <a href="#prayer">Namaz</a>
       <a href="#ramadan">Sehri &amp; Iftar</a>
@@ -284,12 +359,12 @@ footer .ar{color:#1f63d6}
     <h1 id="mName">Jamia Masjid</h1>
     <p class="loc" id="mLoc">Madiwala, Bengaluru, Karnataka</p>
     <div class="hijri-pill" id="hijriPill">Loading date…</div>
-    <div class="photo" id="photoBox">
-      <img src="masjid.png" alt="Jamia Masjid, Madiwala" id="mPhoto"
-           onerror="this.remove();document.getElementById('photoBox').insertAdjacentHTML('beforeend','<div class=ph>Masjid photo<small>Add your photo as masjid.jpg next to this file</small></div>')">
-    </div>
+    <div class="photo" id="photoBox"></div>
   </div>
 </header>
+
+<!-- ANNOUNCEMENTS (shown only when the admin adds one) -->
+<section id="notices" style="display:none;padding-bottom:0"><div class="wrap"><h2>Announcements</h2><span class="orn"></span><div class="grid notices" id="noticeGrid"></div></div></section>
 
 <!-- NAMAZ TIMINGS -->
 <section id="prayer">
@@ -404,20 +479,22 @@ footer .ar{color:#1f63d6}
 
 <footer>
   <div class="ar">جَزَاكُمُ ٱللَّٰهُ خَيْرًا</div>
-  <p>© <span id="yr"></span> Jamia Masjid, Madiwala, Bengaluru. All rights reserved.</p>
+  <p>© <span id="yr"></span> <span id="fName">Jamia Masjid, Madiwala, Bengaluru</span>. All rights reserved.</p>
+  <p class="adl"><a href="#admin" id="adminLink" class="adm">Admin login</a></p>
 </footer>
 
 <script>
 /* ============================================================
-   EDIT THIS SECTION: everything on the site comes from here
+   DEFAULT CONTENT
+   The Admin panel edits all of this and saves it to data.json.
+   (You can still edit these defaults by hand if you prefer.)
    ============================================================ */
-const CONFIG = {
+const DEFAULTS = {
   name: "Jamia Masjid",
   location: "Madiwala, Bengaluru, Karnataka",
   address: "Jamia Masjid, Madiwala, Bengaluru, Karnataka 560068",
   mapQuery: "Jamia Masjid Madiwala Bangalore",
 
-  // Azaan and Jamaat times: edit these as per your masjid (keep the "5:15 AM" format)
   prayers: {
     Fajr:    { azan:"5:15 AM",  jamaat:"5:45 AM" },
     Dhuhr:   { azan:"1:00 PM",  jamaat:"1:30 PM" },
@@ -425,21 +502,21 @@ const CONFIG = {
     Maghrib: { azan:"5:54 PM",  jamaat:"5:56 PM" },
     Isha:    { azan:"8:15 PM",  jamaat:"8:30 PM" }
   },
-  jumuah: { azan:"12:30 PM", jamaat:"2:00 PM" },     // shown on Fridays in place of Zuhr
-  sehriEnds: "5:15 AM",                              // last time to eat sehri
-  iftar: "5:54 PM",                                  // iftar time (Maghrib azan)
+  jumuah: { azan:"12:30 PM", jamaat:"2:00 PM" },
+  sehriEnds: "5:15 AM",
+  iftar: "5:54 PM",
   extras: ["Jumu'ah Azaan: 12:30 PM", "Jumu'ah Jamaat: 2:00 PM", "Eid Namaz: announced before Eid"],
+  notices: [],
 
-  phone: "+919448382786",       phoneShow: "+91 94483 82786",
-  whatsapp: "919448382786",
+  phoneShow: "+91 00000 00000",
+  whatsappShow: "+91 00000 00000",
   email: "info@example.com",
   imam: "Imam name, Secretary name",
 
-  upi: "qr919448382786-1047@unionbankofindia",
+  upi: "jamiamasjid@upi",
   upiName: "Jamia Masjid Madiwala",
   bank: { name:"Jamia Masjid Madiwala", bank:"Union Bank of India", branch:"Madiwala", no:"520101029941047", ifsc:"UBIN0912280" },
-  // Optional: put your own UPI QR image file name here, e.g. "qr.png". Leave "" to auto-generate.
-  qrImage: "",
+  qrImage: "", qrVer: "",
 
   facilities: [
     ["🕌","Five Daily Prayers","With jamaat, men's section"],
@@ -449,16 +526,17 @@ const CONFIG = {
     ["🎓","Madrasa","Islamic education for kids"],
     ["🕊️","Janazah Services","Ghusl and janazah support"],
     ["❄️","Jumu'ah Khutba","Weekly Friday sermon"],
-    ["🍲","Iftar &amp; Community Meals","During Ramadan"],
+    ["🍲","Iftar & Community Meals","During Ramadan"],
     ["🅿️","Parking","Space for two and four wheelers"],
-    ["🤝","Zakat &amp; Welfare","Support for those in need"]
+    ["🤝","Zakat & Welfare","Support for those in need"]
   ],
+  ramadanTable: [],      // rows like {day:"1", date:"09 Feb 2027", sehri:"5:20 AM", iftar:"6:38 PM"}
+  hijriOffset: 0,        // -1, 0 or +1 day, to match local moon sighting
+  photoVer: "",
 
-  // Optional Ramadan timetable. Add rows when the masjid publishes it, e.g.:
-  // {day:1, date:"09 Feb 2027", sehri:"5:20 AM", iftar:"6:38 PM"}
-  ramadanTable: []
+  /* Admin login. Stored as a salted PBKDF2 hash, never the password itself. */
+  admin: { user:"admin", salt:"i1M13qeWcxMqBvq+DI8dQA==", hash:"EcmVey6uA1uoahOILJWUhrnkfx7t6hTrBT05lVBRBWA=", iter:150000 }
 };
-/* ============================================================ */
 
 const MONTHS = [
   ["Muharram","مُحَرَّم","Islamic New Year. Day of Ashura on the 10th, when fasting on the 9th and 10th is recommended."],
@@ -475,47 +553,35 @@ const MONTHS = [
   ["Dhul Hijjah","ذُو ٱلْحِجَّة","Hajj, Day of Arafah (9th) and Eid ul Adha (10th). First ten days are highly blessed."]
 ];
 
+/* ---------- helpers ---------- */
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2,"0");
-
-/* header + static content */
-document.title = CONFIG.name + ", " + CONFIG.location.split(",")[0];
-$("mName").textContent = CONFIG.name + ", Madiwala";
-$("mLoc").textContent = CONFIG.location;
-$("yr").textContent = new Date().getFullYear();
-$("cAddr").textContent = CONFIG.address;
-$("cPhone").textContent = CONFIG.phoneShow; $("cPhone").href = "tel:" + CONFIG.phone;
-$("callBtn").href = "tel:" + CONFIG.phone;
-$("cWa").href = "https://wa.me/" + CONFIG.whatsapp;
-$("cMail").textContent = CONFIG.email; $("cMail").href = "mailto:" + CONFIG.email;
-$("cImam").textContent = CONFIG.imam;
-const q = encodeURIComponent(CONFIG.mapQuery);
-$("dirBtn").href = "https://www.google.com/maps/dir/?api=1&destination=" + q;
-$("mapFrame").src = "https://maps.google.com/maps?q=" + q + "&output=embed";
-
-$("bAcc").textContent = CONFIG.bank.name; $("bBank").textContent = CONFIG.bank.bank;
-$("bNo").textContent = CONFIG.bank.no; $("bIfsc").textContent = CONFIG.bank.ifsc;
-$("bUpi").textContent = CONFIG.upi;
-$("bBranch").textContent = CONFIG.bank.branch;
-const payUrl = "upi://pay?pa=" + encodeURIComponent(CONFIG.upi) + "&pn=" + encodeURIComponent(CONFIG.upiName) + "&cu=INR";
-$("payBtn").href = payUrl; $("payBtn2").href = payUrl;
-function copyUpi(){
-  const done = () => alert("UPI ID copied: " + CONFIG.upi);
-  if(navigator.clipboard){ navigator.clipboard.writeText(CONFIG.upi).then(done,done); } else { done(); }
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clone = o => JSON.parse(JSON.stringify(o));
+function merge(base, over){
+  if(over === undefined || over === null) return base;
+  if(Array.isArray(base) || typeof base !== "object" || base === null) return over;
+  if(typeof over !== "object" || Array.isArray(over)) return base;
+  const out = Object.assign({}, base);
+  for(const k in over) out[k] = (k in base) ? merge(base[k], over[k]) : over[k];
+  return out;
 }
-(function qr(){
-  const h = $("qrHolder");
-  if(CONFIG.qrImage){ h.innerHTML = '<img src="'+CONFIG.qrImage+'" alt="UPI QR">'; return; }
-  const upiUrl = "upi://pay?pa=" + encodeURIComponent(CONFIG.upi) + "&pn=" + encodeURIComponent(CONFIG.upiName);
-  const src = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=" + encodeURIComponent(upiUrl);
-  h.innerHTML = '<img src="'+src+'" alt="UPI QR" onerror="this.parentNode.innerHTML=\'<div class=box>Add your UPI QR as qr.png</div>\'">';
-})();
+const getPath = (o,p) => p.split(".").reduce((a,k) => a == null ? undefined : a[k], o);
+function setPath(o,p,v){ const ks = p.split("."), last = ks.pop(); ks.reduce((a,k) => a[k], o)[last] = v; }
+const digits = s => String(s || "").replace(/\D/g,"");
+function intl(s){ let d = digits(s); if(d.length === 10) d = "91" + d; else if(d.length === 11 && d[0] === "0") d = "91" + d.slice(1); return d; }
+function normTime(s){
+  const m = String(s).trim().match(/^(\d{1,2})[:.](\d{2})\s*([ap])\.?\s*m\.?$/i);
+  if(!m) return null; const h = +m[1], mi = +m[2];
+  if(h < 1 || h > 12 || mi > 59) return null;
+  return h + ":" + pad(mi) + " " + m[3].toUpperCase() + "M";
+}
 
-$("facGrid").innerHTML = CONFIG.facilities.map(f =>
-  '<div class="card f"><div class="ic">'+f[0]+'</div><h3>'+f[1]+'</h3><p>'+f[2]+'</p></div>').join("");
-$("extras").innerHTML = CONFIG.extras.map(e => '<span class="chip">'+e+'</span>').join("");
+let D = clone(DEFAULTS), dirty = false;
+let pendingPhoto = null, pendingQR = null, photoDirty = false, qrDirty = false;
+let hj = null, greg = "";
 
-/* Hijri date + months */
+/* ---------- Hijri ---------- */
 function hijriInfo(d){
   try{
     const f = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", {day:"numeric", month:"numeric", year:"numeric"});
@@ -523,24 +589,10 @@ function hijriInfo(d){
     return {day:+p.day, month:+p.month, year:parseInt(p.year)};
   }catch(e){ return null; }
 }
-const hj = hijriInfo(new Date());
-const greg = new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-$("hijriPill").textContent = hj ? (hj.day + " " + MONTHS[hj.month-1][0] + " " + hj.year + " AH  •  " + greg) : greg;
-(function(){
-  const g = $("monthGrid"); g.style.display = "block";
-  if(!hj){ g.innerHTML = '<div class="card" style="max-width:520px;margin:0 auto;text-align:center">Hijri date is not available on this device.</div>'; return; }
-  const m = MONTHS[hj.month-1];
-  g.innerHTML = '<div class="card m cur" style="max-width:520px;margin:0 auto;text-align:center;padding:30px 24px 44px">'
-    + '<div class="ar" style="font-size:1.6rem">'+m[1]+'</div>'
-    + '<h3 style="font-size:2.1rem;margin:4px 0">'+m[0]+'</h3>'
-    + '<div style="font-weight:600;color:var(--green2)">'+hj.day+' '+m[0]+' '+hj.year+' AH</div>'
-    + '<p style="margin-top:12px">'+m[2]+'</p></div>';
-})();
 
-/* Prayer times (set by the masjid in CONFIG) */
+/* ---------- prayer logic ---------- */
 const ORDER = ["Fajr","Dhuhr","Asr","Maghrib","Isha"];
 const NAMES = {Fajr:"Fajr", Dhuhr:"Zuhr", Asr:"Asr", Maghrib:"Maghrib", Isha:"Isha"};
-
 function at(str){
   const m = String(str).match(/(\d+):(\d+)\s*(AM|PM)/i);
   const d = new Date(); if(!m){ d.setHours(23,59,0,0); return d; }
@@ -548,53 +600,458 @@ function at(str){
   d.setHours(h, +m[2], 0, 0); return d;
 }
 function timesFor(n){
-  if(n === "Dhuhr" && new Date().getDay() === 5) return {name:"Jumu'ah", azan:CONFIG.jumuah.azan, jamaat:CONFIG.jumuah.jamaat};
-  return {name:NAMES[n], azan:CONFIG.prayers[n].azan, jamaat:CONFIG.prayers[n].jamaat};
+  if(n === "Dhuhr" && new Date().getDay() === 5) return {name:"Jumu'ah", azan:D.jumuah.azan, jamaat:D.jumuah.jamaat};
+  return {name:NAMES[n], azan:D.prayers[n].azan, jamaat:D.prayers[n].jamaat};
 }
-
-function render(){
-  $("prayerBody").innerHTML = ORDER.map(n => {
-    const t = timesFor(n);
-    return '<tr data-n="'+n+'"><td class="n">'+t.name+'</td><td>'+t.azan+'</td><td class="j">'+t.jamaat+'</td></tr>';
-  }).join("");
-  $("sehri").textContent = CONFIG.sehriEnds;
-  $("iftar").textContent = CONFIG.iftar;
-  $("todayLine").textContent = "Today, " + greg;
-  tick();
-}
-
 function tick(){
   const now = new Date();
   let next = null, tomorrow = false;
   for(const n of ORDER){ const d = at(timesFor(n).jamaat); if(d > now){ next = {n, d}; break; } }
-  if(!next){ const d = at(CONFIG.prayers.Fajr.jamaat); d.setDate(d.getDate()+1); next = {n:"Fajr", d}; tomorrow = true; }
+  if(!next){ const d = at(D.prayers.Fajr.jamaat); d.setDate(d.getDate()+1); next = {n:"Fajr", d}; tomorrow = true; }
   $("nextName").textContent = tomorrow ? "Fajr (tomorrow)" : timesFor(next.n).name;
   const diff = Math.max(0, next.d - now);
-  const h = Math.floor(diff/3600000), m = Math.floor(diff%3600000/60000), sec = Math.floor(diff%60000/1000);
-  $("nextCd").textContent = "in " + (h ? h+"h " : "") + m + "m " + pad(sec) + "s";
+  const h = Math.floor(diff/3600000), m = Math.floor(diff%3600000/60000), s = Math.floor(diff%60000/1000);
+  $("nextCd").textContent = "in " + (h ? h+"h " : "") + m + "m " + pad(s) + "s";
   document.querySelectorAll("#prayerBody tr").forEach(r => r.classList.toggle("active", !tomorrow && r.dataset.n === next.n));
 }
-render();
 setInterval(tick, 1000);
 
-/* Ramadan section */
-if(CONFIG.ramadanTable.length){
-  $("ramTableCard").style.display="block";
-  $("ramBody").innerHTML = CONFIG.ramadanTable.map(r =>
-    '<tr><td class="n">'+r.day+'</td><td>'+r.date+'</td><td>'+r.sehri+'</td><td>'+r.iftar+'</td></tr>').join("");
+/* ---------- photo (tries several file names so a rename never breaks it) ---------- */
+const PHOTO_TRY = ["masjid.jpg","masjid.jpeg","masjid.png","masjid.JPG","masjid.PNG","masjid.webp"];
+let lastPhotoKey = "";
+function loadPhoto(){
+  const box = $("photoBox");
+  const key = (pendingPhoto ? "p" + pendingPhoto.length : "f" + D.photoVer);
+  if(key === lastPhotoKey) return; lastPhotoKey = key;
+  const put = src => { box.innerHTML = ""; const im = document.createElement("img"); im.src = src; im.alt = "Jamia Masjid, Madiwala"; box.appendChild(im); };
+  if(pendingPhoto){ put(pendingPhoto); return; }
+  const ver = D.photoVer ? "?v=" + encodeURIComponent(D.photoVer) : "";
+  let i = 0;
+  const tryNext = () => {
+    if(i >= PHOTO_TRY.length){
+      box.innerHTML = '<div class="ph">Masjid photo<small>Log in as admin and upload a photo</small></div>'; return;
+    }
+    const src = PHOTO_TRY[i++] + ver, probe = new Image();
+    probe.onload = () => put(src); probe.onerror = tryNext; probe.src = src;
+  };
+  tryNext();
 }
-$("ramNote").textContent = (hj && hj.month===9)
-  ? "Ramadan Mubarak! Taraweeh follows Isha prayer."
-  : "The full Ramadan timetable will be published here once the moon is sighted. Today's times above are shown for reference.";
 
-/* Scroll reveal (safe: only hides items when IntersectionObserver exists) */
+/* ---------- main render ---------- */
+let lastMap = "", lastQR = "";
+function renderAll(){
+  const place = D.location.split(",")[0].trim();
+  document.title = D.name + ", " + place;
+  $("navBrand").textContent = D.name;
+  $("mName").textContent = D.name + ", " + place;
+  $("mLoc").textContent = D.location;
+  $("fName").textContent = D.name + ", " + D.location;
+  $("yr").textContent = new Date().getFullYear();
+
+  /* contact */
+  $("cAddr").textContent = D.address;
+  $("cPhone").textContent = D.phoneShow; $("cPhone").href = "tel:+" + intl(D.phoneShow);
+  $("callBtn").href = "tel:+" + intl(D.phoneShow);
+  $("cWa").href = "https://wa.me/" + intl(D.whatsappShow);
+  $("cMail").textContent = D.email; $("cMail").href = "mailto:" + D.email;
+  $("cImam").textContent = D.imam;
+  const q = encodeURIComponent(D.mapQuery);
+  $("dirBtn").href = "https://www.google.com/maps/dir/?api=1&destination=" + q;
+  const mapSrc = "https://maps.google.com/maps?q=" + q + "&output=embed";
+  if(mapSrc !== lastMap){ $("mapFrame").src = mapSrc; lastMap = mapSrc; }
+
+  /* donation */
+  $("bAcc").textContent = D.bank.name; $("bBank").textContent = D.bank.bank; $("bBranch").textContent = D.bank.branch;
+  $("bNo").textContent = D.bank.no; $("bIfsc").textContent = D.bank.ifsc; $("bUpi").textContent = D.upi;
+  const upiUrl = "upi://pay?pa=" + encodeURIComponent(D.upi) + "&pn=" + encodeURIComponent(D.upiName) + "&cu=INR";
+  $("payBtn").href = upiUrl; $("payBtn2").href = upiUrl;
+  const qrSrc = pendingQR || (D.qrImage ? D.qrImage + (D.qrVer ? "?v=" + encodeURIComponent(D.qrVer) : "")
+    : "https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=" + encodeURIComponent(upiUrl));
+  if(qrSrc !== lastQR){
+    lastQR = qrSrc; const h = $("qrHolder"); h.innerHTML = "";
+    const im = document.createElement("img"); im.alt = "UPI QR"; im.src = qrSrc;
+    im.onerror = () => { h.innerHTML = '<div class="box">QR not available. Admin can upload one.</div>'; };
+    h.appendChild(im);
+  }
+
+  /* lists */
+  $("facGrid").innerHTML = D.facilities.map(f =>
+    '<div class="card f"><div class="ic">'+esc(f[0])+'</div><h3>'+esc(f[1])+'</h3><p>'+esc(f[2])+'</p></div>').join("");
+  $("extras").innerHTML = D.extras.map(e => '<span class="chip">'+esc(e)+'</span>').join("");
+  $("notices").style.display = D.notices.length ? "block" : "none";
+  $("noticeGrid").innerHTML = D.notices.map(n =>
+    '<div class="card notice"><h3>'+esc(n.title)+'</h3><p>'+esc(n.text)+'</p></div>').join("");
+
+  /* dates */
+  const now = new Date();
+  hj = hijriInfo(new Date(now.getTime() + (+D.hijriOffset || 0) * 864e5));
+  greg = now.toLocaleDateString("en-IN", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+  $("hijriPill").textContent = hj ? (hj.day + " " + MONTHS[hj.month-1][0] + " " + hj.year + " AH  •  " + greg) : greg;
+  const g = $("monthGrid"); g.style.display = "block";
+  if(!hj){ g.innerHTML = '<div class="card" style="max-width:520px;margin:0 auto;text-align:center">Hijri date is not available on this device.</div>'; }
+  else{
+    const m = MONTHS[hj.month-1];
+    g.innerHTML = '<div class="card m cur" style="max-width:520px;margin:0 auto;text-align:center;padding:30px 24px 44px">'
+      + '<div class="ar" style="font-size:1.6rem">'+m[1]+'</div>'
+      + '<h3 style="font-size:2.1rem;margin:4px 0">'+m[0]+'</h3>'
+      + '<div style="font-weight:600;color:var(--green2)">'+hj.day+' '+m[0]+' '+hj.year+' AH</div>'
+      + '<p style="margin-top:12px">'+m[2]+'</p></div>';
+  }
+
+  /* prayers, sehri, iftar */
+  $("todayLine").textContent = "Today, " + greg;
+  $("prayerBody").innerHTML = ORDER.map(n => {
+    const t = timesFor(n);
+    return '<tr data-n="'+n+'"><td class="n">'+esc(t.name)+'</td><td>'+esc(t.azan)+'</td><td class="j">'+esc(t.jamaat)+'</td></tr>';
+  }).join("");
+  $("sehri").textContent = D.sehriEnds; $("iftar").textContent = D.iftar;
+  $("ramTableCard").style.display = D.ramadanTable.length ? "block" : "none";
+  $("ramBody").innerHTML = D.ramadanTable.map(r =>
+    '<tr><td class="n">'+esc(r.day)+'</td><td>'+esc(r.date)+'</td><td>'+esc(r.sehri)+'</td><td>'+esc(r.iftar)+'</td></tr>').join("");
+  $("ramNote").textContent = (hj && hj.month === 9)
+    ? "Ramadan Mubarak! Taraweeh follows Isha prayer."
+    : "The full Ramadan timetable will be published here once the moon is sighted. Today's times above are shown for reference.";
+  tick();
+}
+
+function copyUpi(){
+  const done = () => alert("UPI ID copied: " + D.upi);
+  if(navigator.clipboard){ navigator.clipboard.writeText(D.upi).then(done, done); } else { done(); }
+}
+
+/* ---------- start: show defaults at once, then load saved data.json ---------- */
+renderAll(); loadPhoto();
+fetch("data.json?t=" + Date.now(), {cache:"no-store"})
+  .then(r => r.ok ? r.json() : null)
+  .then(j => { if(j && typeof j === "object" && !dirty){ D = merge(clone(DEFAULTS), j); renderAll(); loadPhoto(); } })
+  .catch(() => {});
+
+/* scroll reveal (with failsafe) */
 (function(){
   if(!("IntersectionObserver" in window)) return;
-  const io = new IntersectionObserver((es) => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.08});
+  const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.08});
   document.querySelectorAll(".card,.big,.nextbox").forEach((el,i) => { el.classList.add("rv"); el.style.transitionDelay = (i%4)*70 + "ms"; io.observe(el); });
-  /* failsafe: if nothing revealed itself, show everything */
   setTimeout(() => { if(!document.querySelector(".rv.in")) document.querySelectorAll(".rv").forEach(e => e.classList.add("in")); }, 1500);
 })();
+
+/* ============================================================
+   ADMIN
+   ============================================================ */
+const b64 = buf => { let s = ""; new Uint8Array(buf).forEach(x => s += String.fromCharCode(x)); return btoa(s); };
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function pbkdf2(pw, saltB64, iter){
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
+  return b64(await crypto.subtle.deriveBits({name:"PBKDF2", salt:unb64(saltB64), iterations:iter, hash:"SHA-256"}, key, 256));
+}
+async function checkLogin(user, pw){
+  const a = D.admin, h = await pbkdf2(pw, a.salt, a.iter);
+  return user.trim().toLowerCase() === String(a.user).toLowerCase() && h === a.hash;
+}
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+const sess = {
+  get(){ try{ return sessionStorage.getItem("jm_admin") === "1"; }catch(e){ return false; } },
+  set(v){ try{ v ? sessionStorage.setItem("jm_admin","1") : sessionStorage.removeItem("jm_admin"); }catch(e){} }
+};
+
+/* GitHub publish settings (kept only on this device) */
+function ghDefaults(){
+  let owner = "mohammedsufiyan1911-hash", repo = "Jamia-Masjid-new";
+  if(/\.github\.io$/i.test(location.hostname)){
+    owner = location.hostname.split(".")[0];
+    const seg = location.pathname.split("/")[1]; if(seg && !/\.html?$/i.test(seg)) repo = seg;
+  }
+  return {owner, repo, branch:"main", token:""};
+}
+function getGH(){ let s = {}; try{ s = JSON.parse(store.get("jm_gh") || "{}"); }catch(e){} return Object.assign(ghDefaults(), s); }
+function saveGHFromInputs(){
+  if(!$("ghToken")) return getGH();
+  const g = {owner:$("ghOwner").value.trim(), repo:$("ghRepo").value.trim(), branch:$("ghBranch").value.trim() || "main", token:$("ghToken").value.trim()};
+  store.set("jm_gh", JSON.stringify(g)); return g;
+}
+
+/* draft autosave */
+let timer = null;
+function changed(){
+  dirty = true; clearTimeout(timer);
+  timer = setTimeout(() => { renderAll(); loadPhoto(); store.set("jm_draft", JSON.stringify(D)); }, 250);
+}
+
+/* ---------- build overlays ---------- */
+function mount(){
+  if($("adminRoot")) return;
+  const r = document.createElement("div"); r.id = "adminRoot";
+  r.innerHTML =
+    '<div class="ov" id="loginOv"><form class="box2 login" id="loginForm" autocomplete="off">'
+    + '<h3>Admin login</h3><p class="hint">Only the masjid admin can edit this website.</p>'
+    + '<label class="fl"><span>Username</span><input id="lgUser" autocomplete="username" autocapitalize="none"></label>'
+    + '<label class="fl"><span>Password</span><input id="lgPass" type="password" autocomplete="current-password"></label>'
+    + '<div id="lgMsg" class="pmsg"></div>'
+    + '<div class="row2"><button type="button" class="ab s" id="lgCancel">Cancel</button><button type="submit" class="ab p">Login</button></div>'
+    + '</form></div>'
+    + '<div class="ov" id="panelOv"><div class="box2 panel" id="panelBox"></div></div>';
+  document.body.appendChild(r);
+  $("loginForm").addEventListener("submit", e => { e.preventDefault(); doLogin(); });
+  $("lgCancel").onclick = closeLogin;
+  $("panelBox").addEventListener("input", onPanelInput);
+  $("panelBox").addEventListener("change", onPanelChange);
+  $("panelBox").addEventListener("click", onPanelClick);
+  document.addEventListener("keydown", e => { if(e.key === "Escape"){ closeLogin(); closePanel(); } });
+}
+const lockScroll = on => { document.body.style.overflow = on ? "hidden" : ""; };
+function openLogin(){ mount(); $("loginOv").classList.add("show"); lockScroll(true); $("lgMsg").textContent = ""; $("lgPass").value = ""; setTimeout(() => $("lgUser").focus(), 50); }
+function closeLogin(){ const o = $("loginOv"); if(o){ o.classList.remove("show"); if(!$("panelOv").classList.contains("show")) lockScroll(false); } }
+function closePanel(){ const o = $("panelOv"); if(o){ o.classList.remove("show"); lockScroll(false); } }
+function entry(){ if(sess.get()){ showBar(); openPanel(); } else openLogin(); }
+
+let fails = 0, lockUntil = 0;
+async function doLogin(){
+  const msg = $("lgMsg");
+  if(Date.now() < lockUntil){ msg.textContent = "Too many attempts. Try again in " + Math.ceil((lockUntil-Date.now())/1000) + "s."; return; }
+  if(!(window.crypto && crypto.subtle)){ msg.textContent = "Login needs a secure page. Please use your https link."; return; }
+  msg.textContent = "Checking...";
+  let ok = false; try{ ok = await checkLogin($("lgUser").value, $("lgPass").value); }catch(e){}
+  if(ok){
+    fails = 0; sess.set(true); closeLogin(); showBar();
+    const d = store.get("jm_draft");
+    if(d && confirm("You have unpublished changes saved on this device. Load them?")){ try{ D = merge(D, JSON.parse(d)); dirty = true; renderAll(); loadPhoto(); }catch(e){} }
+    openPanel();
+  }else{
+    fails++;
+    if(fails >= 5){ lockUntil = Date.now() + 30000; fails = 0; msg.textContent = "Too many attempts. Wait 30 seconds."; }
+    else msg.textContent = "Wrong username or password.";
+  }
+}
+function logout(){
+  sess.set(false); closePanel(); const b = $("adminBar"); if(b) b.remove(); lockScroll(false);
+}
+function showBar(){
+  if($("adminBar")) return;
+  const b = document.createElement("div"); b.id = "adminBar";
+  b.innerHTML = '<span>Admin mode</span><button class="ab s" data-a="edit">Edit</button><button class="ab p" data-a="pub">Publish</button><button class="ab d" data-a="out">Logout</button>';
+  b.addEventListener("click", e => { const a = e.target.dataset.a; if(a) act(a); });
+  document.body.appendChild(b);
+}
+function act(a){
+  if(a === "edit") openPanel();
+  else if(a === "close") closePanel();
+  else if(a === "out") logout();
+  else if(a === "pub") publish();
+}
+
+/* ---------- panel markup ---------- */
+const fld = (label, path, ph, type) => '<label class="fl"><span>'+label+'</span><input'+(type?' type="'+type+'"':'')+' data-p="'+path+'" value="'+esc(getPath(D,path))+'" placeholder="'+esc(ph||"")+'"></label>';
+const tin = path => '<input class="t" data-p="'+path+'" value="'+esc(getPath(D,path))+'" placeholder="5:15 AM" inputmode="text">';
+function facRows(){
+  return D.facilities.map((f,i) => '<div class="lr fr">'
+    + '<input class="ic" data-l="facilities" data-i="'+i+'" data-k="0" value="'+esc(f[0])+'" maxlength="8" aria-label="Icon">'
+    + '<input data-l="facilities" data-i="'+i+'" data-k="1" value="'+esc(f[1])+'" placeholder="Title" aria-label="Title">'
+    + '<input data-l="facilities" data-i="'+i+'" data-k="2" value="'+esc(f[2])+'" placeholder="Short description" aria-label="Description">'
+    + '<button type="button" class="x" data-del="facilities" data-i="'+i+'" title="Remove">✕</button></div>').join("")
+    || '<p class="hint">No facilities yet.</p>';
+}
+function noticeRows(){
+  return D.notices.map((n,i) => '<div class="lr nr">'
+    + '<input data-l="notices" data-i="'+i+'" data-k="title" value="'+esc(n.title)+'" placeholder="Title (e.g. Eid Namaz timing)" aria-label="Notice title">'
+    + '<textarea data-l="notices" data-i="'+i+'" data-k="text" rows="2" placeholder="Details" aria-label="Notice text">'+esc(n.text)+'</textarea>'
+    + '<button type="button" class="x" data-del="notices" data-i="'+i+'" title="Remove">✕</button></div>').join("")
+    || '<p class="hint">No announcements. Add one and it will appear above the namaz timings.</p>';
+}
+function panelHTML(){
+  const gh = getGH();
+  const PR = [["Fajr","Fajr"],["Dhuhr","Zuhr (Jumu'ah on Friday is set below)"],["Asr","Asr"],["Maghrib","Maghrib"],["Isha","Isha"]];
+  return ''
+  + '<div class="ahead"><b>Admin panel</b><span class="grow"></span>'
+  +   '<button class="ab s" data-a="close">Close &amp; preview</button><button class="ab p" data-a="pub">Publish live</button><button class="ab d" data-a="out">Logout</button></div>'
+  + '<div id="pubMsg" class="pmsg" role="status"></div>'
+
+  + '<details open><summary>Masjid details</summary><div class="in">'
+  +   fld("Masjid name","name") + fld("Location (shown under the name)","location") + fld("Full address","address") + fld("Google Maps search text","mapQuery","Jamia Masjid Madiwala Bangalore")
+  + '</div></details>'
+
+  + '<details><summary>Namaz timings</summary><div class="in">'
+  +   '<div class="g3 gh"><div></div><div>Azaan</div><div>Jamaat</div></div>'
+  +   PR.map(p => '<div class="g3"><div class="pn">'+p[1]+'</div>'+tin("prayers."+p[0]+".azan")+tin("prayers."+p[0]+".jamaat")+'</div>').join("")
+  +   '<div class="g3"><div class="pn">Jumu\'ah (Friday)</div>'+tin("jumuah.azan")+tin("jumuah.jamaat")+'</div>'
+  +   '<label class="fl"><span>Extra lines under the table (one per line)</span><textarea data-extras rows="3">'+esc(D.extras.join("\n"))+'</textarea></label>'
+  +   '<p class="hint">Use the format 5:15 AM.</p>'
+  + '</div></details>'
+
+  + '<details><summary>Sehri, iftar &amp; Ramadan timetable</summary><div class="in">'
+  +   '<div class="g2"><label class="fl"><span>Sehri ends</span>'+tin("sehriEnds")+'</label><label class="fl"><span>Iftar</span>'+tin("iftar")+'</label></div>'
+  +   '<label class="fl"><span>Ramadan timetable (optional): one line per day as  day | date | sehri | iftar</span><textarea data-ram rows="5" placeholder="1 | 09 Feb 2027 | 5:20 AM | 6:38 PM">'
+  +   esc(D.ramadanTable.map(r => [r.day,r.date,r.sehri,r.iftar].join(" | ")).join("\n"))+'</textarea></label>'
+  + '</div></details>'
+
+  + '<details><summary>Islamic date</summary><div class="in"><label class="fl"><span>Adjust the Hijri date to match local moon sighting</span>'
+  +   '<select data-p="hijriOffset" data-num="1">'
+  +   [[-1,"1 day earlier"],[0,"No change (calculated date)"],[1,"1 day later"]].map(o => '<option value="'+o[0]+'"'+(+D.hijriOffset===o[0]?' selected':'')+'>'+o[1]+'</option>').join("")
+  +   '</select></label></div></details>'
+
+  + '<details><summary>Announcements</summary><div class="in"><div id="noticeRows">'+noticeRows()+'</div><button type="button" class="ab s" data-add="notices">+ Add announcement</button></div></details>'
+
+  + '<details><summary>Facilities</summary><div class="in"><div id="facRows">'+facRows()+'</div><button type="button" class="ab s" data-add="facilities">+ Add facility</button></div></details>'
+
+  + '<details><summary>Donation &amp; bank</summary><div class="in">'
+  +   fld("Account name","bank.name") + fld("Bank","bank.bank") + fld("Branch","bank.branch") + fld("Account number","bank.no") + fld("IFSC","bank.ifsc")
+  +   fld("UPI ID","upi","name@bank") + fld("Name shown in UPI app","upiName")
+  +   '<div class="fl"><span>UPI QR image (leave empty to auto-generate from the UPI ID)</span><input type="file" accept="image/*" id="qrFile"><div class="row2"><button type="button" class="ab d" data-a2="qrClear">Use auto QR</button></div></div>'
+  + '</div></details>'
+
+  + '<details><summary>Contact</summary><div class="in">'
+  +   fld("Phone","phoneShow","+91 98765 43210") + fld("WhatsApp number","whatsappShow","+91 98765 43210") + fld("Email","email","","email") + fld("Imam / committee","imam")
+  + '</div></details>'
+
+  + '<details><summary>Masjid photo</summary><div class="in">'
+  +   '<input type="file" accept="image/*" id="photoFile"><p class="hint">Pick a clear, bright photo. It is resized automatically and saved as masjid.jpg when you publish.</p>'
+  +   '<img id="photoPrev" class="prev" alt="" style="display:none">'
+  + '</div></details>'
+
+  + '<details><summary>Admin login</summary><div class="in">'
+  +   fld("Username","admin.user")
+  +   '<label class="fl"><span>New password (min 8 characters)</span><input type="password" id="npw" autocomplete="new-password"></label>'
+  +   '<label class="fl"><span>Repeat new password</span><input type="password" id="npw2" autocomplete="new-password"></label>'
+  +   '<div class="row2"><button type="button" class="ab s" data-a2="pw">Set new password</button></div>'
+  +   '<p class="hint">Changes to the login take effect for everyone after you publish.</p>'
+  + '</div></details>'
+
+  + '<details id="pubSec"><summary>Publishing (one-time setup)</summary><div class="in">'
+  +   '<p class="hint">Publishing saves your changes to your GitHub repository so every visitor sees them. Create a token once: GitHub &rarr; Settings &rarr; Developer settings &rarr; Personal access tokens &rarr; Fine-grained tokens &rarr; Generate. Choose only this repository and give it <b>Contents: Read and write</b>. The token is stored only in this browser. Never share it.</p>'
+  +   '<div class="g2"><label class="fl"><span>GitHub username</span><input id="ghOwner" value="'+esc(gh.owner)+'"></label><label class="fl"><span>Repository</span><input id="ghRepo" value="'+esc(gh.repo)+'"></label></div>'
+  +   '<div class="g2"><label class="fl"><span>Branch</span><input id="ghBranch" value="'+esc(gh.branch)+'"></label><label class="fl"><span>Token</span><input id="ghToken" type="password" autocomplete="off" value="'+esc(gh.token)+'" placeholder="github_pat_..."></label></div>'
+  +   '<div class="row2"><button type="button" class="ab s" data-a2="ghSave">Save settings</button><button type="button" class="ab d" data-a2="ghForget">Forget token</button><button type="button" class="ab d" data-a2="discard">Discard unpublished changes</button></div>'
+  + '</div></details>'
+  + '<div class="afoot"><button class="ab p big2" data-a="pub">Publish live</button></div>';
+}
+function openPanel(){
+  mount(); $("panelBox").innerHTML = panelHTML(); $("panelOv").classList.add("show"); lockScroll(true);
+  updatePhotoPrev();
+}
+function updatePhotoPrev(){
+  const p = $("photoPrev"); if(!p) return;
+  const src = pendingPhoto || ($("photoBox").querySelector("img") || {}).src;
+  if(src){ p.src = src; p.style.display = "block"; } else p.style.display = "none";
+}
+function say(t, kind){ const m = $("pubMsg"); if(m){ m.textContent = t; m.className = "pmsg " + (kind||""); } }
+
+/* ---------- panel events ---------- */
+function onPanelInput(e){
+  const t = e.target, d = t.dataset;
+  if(d.p){ setPath(D, d.p, d.num ? +t.value : t.value); }
+  else if(d.l){ const arr = D[d.l], i = +d.i, k = /^\d+$/.test(d.k) ? +d.k : d.k; arr[i][k] = t.value; }
+  else if(d.ram !== undefined){
+    D.ramadanTable = t.value.split("\n").map(l => l.split("|").map(s => s.trim())).filter(a => a.length >= 4 && a[0]).map(a => ({day:a[0], date:a[1], sehri:a[2], iftar:a[3]}));
+  }
+  else if(d.extras !== undefined){ D.extras = t.value.split("\n").map(s => s.trim()).filter(Boolean); }
+  else return;
+  changed();
+}
+function onPanelChange(e){
+  const t = e.target;
+  if(t.classList.contains("t") && t.dataset.p){
+    const v = normTime(t.value);
+    if(v){ t.value = v; setPath(D, t.dataset.p, v); t.classList.remove("bad"); changed(); } else t.classList.add("bad");
+  }
+  if(t.id === "photoFile" && t.files[0]){
+    processImage(t.files[0], 1600, "image/jpeg", .85).then(u => { pendingPhoto = u; photoDirty = true; dirty = true; loadPhoto(); updatePhotoPrev(); say("Photo ready. Press Publish live to upload it.", "ok"); })
+      .catch(er => say(er.message, "err"));
+  }
+  if(t.id === "qrFile" && t.files[0]){
+    processImage(t.files[0], 700, "image/png").then(u => { pendingQR = u; qrDirty = true; dirty = true; renderAll(); say("QR ready. Press Publish live to upload it.", "ok"); })
+      .catch(er => say(er.message, "err"));
+  }
+}
+async function onPanelClick(e){
+  const t = e.target.closest("button"); if(!t) return;
+  const d = t.dataset;
+  if(d.a){ act(d.a); return; }
+  if(d.add === "facilities"){ D.facilities.push(["⭐","New facility","Description"]); $("facRows").innerHTML = facRows(); changed(); }
+  else if(d.add === "notices"){ D.notices.push({title:"", text:""}); $("noticeRows").innerHTML = noticeRows(); changed(); }
+  else if(d.del){ D[d.del].splice(+d.i, 1); $(d.del === "facilities" ? "facRows" : "noticeRows").innerHTML = d.del === "facilities" ? facRows() : noticeRows(); changed(); }
+  else if(d.a2 === "qrClear"){ pendingQR = null; qrDirty = false; D.qrImage = ""; D.qrVer = ""; changed(); say("Using an automatic QR made from the UPI ID.", "ok"); }
+  else if(d.a2 === "ghSave"){ saveGHFromInputs(); say("Publishing settings saved on this device.", "ok"); }
+  else if(d.a2 === "ghForget"){ store.del("jm_gh"); $("ghToken").value = ""; say("Token removed from this device.", "ok"); }
+  else if(d.a2 === "discard"){ if(confirm("Discard all unpublished changes and reload?")){ store.del("jm_draft"); location.reload(); } }
+  else if(d.a2 === "pw"){
+    const a = $("npw").value, b = $("npw2").value;
+    if(a.length < 8) return say("Password must be at least 8 characters.", "err");
+    if(a !== b) return say("The two passwords do not match.", "err");
+    if(!(window.crypto && crypto.subtle)) return say("Needs a secure (https) page.", "err");
+    const salt = b64(crypto.getRandomValues(new Uint8Array(16)));
+    D.admin.salt = salt; D.admin.iter = 150000; D.admin.hash = await pbkdf2(a, salt, 150000);
+    $("npw").value = $("npw2").value = ""; changed();
+    say("New password set. Press Publish live to save it.", "ok");
+  }
+}
+
+/* ---------- image processing ---------- */
+function processImage(file, max, type, q){
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      let w = im.naturalWidth, h = im.naturalHeight; const s = Math.min(1, max / Math.max(w, h));
+      w = Math.round(w * s); h = Math.round(h * s);
+      const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d");
+      if(type === "image/jpeg"){ x.fillStyle = "#fff"; x.fillRect(0, 0, w, h); }
+      x.drawImage(im, 0, 0, w, h); URL.revokeObjectURL(url); res(c.toDataURL(type, q));
+    };
+    im.onerror = () => rej(new Error("Could not read that image file."));
+    im.src = url;
+  });
+}
+
+/* ---------- publish to GitHub ---------- */
+function validate(){
+  const bad = [];
+  const chk = (p, label) => { const v = normTime(getPath(D, p)); if(v) setPath(D, p, v); else bad.push(label); };
+  ORDER.forEach(n => { chk("prayers."+n+".azan", NAMES[n]+" azaan"); chk("prayers."+n+".jamaat", NAMES[n]+" jamaat"); });
+  chk("jumuah.azan", "Jumu'ah azaan"); chk("jumuah.jamaat", "Jumu'ah jamaat"); chk("sehriEnds", "Sehri"); chk("iftar", "Iftar");
+  if(!String(D.name).trim()) bad.push("Masjid name");
+  if(!D.admin.user.trim()) bad.push("Admin username");
+  return bad;
+}
+const utf8b64 = str => { let s = ""; new TextEncoder().encode(str).forEach(x => s += String.fromCharCode(x)); return btoa(s); };
+
+async function publish(){
+  if(!$("panelOv") || !$("panelOv").classList.contains("show")) openPanel();
+  const bad = validate();
+  if(bad.length){ say("Please fix these times or fields (use e.g. 5:15 AM): " + bad.join(", "), "err"); return; }
+  const gh = saveGHFromInputs();
+  if(!gh.token){ say("Add your GitHub token first (Publishing section below).", "err"); const s = $("pubSec"); if(s){ s.open = true; s.scrollIntoView({behavior:"smooth"}); } return; }
+  const base = "https://api.github.com/repos/" + encodeURIComponent(gh.owner) + "/" + encodeURIComponent(gh.repo) + "/contents/";
+  const hdr = {"Authorization":"Bearer " + gh.token, "Accept":"application/vnd.github+json", "X-GitHub-Api-Version":"2022-11-28"};
+  async function put(path, content, msg){
+    let sha; const r = await fetch(base + path + "?ref=" + encodeURIComponent(gh.branch) + "&t=" + Date.now(), {headers:hdr});
+    if(r.status === 200) sha = (await r.json()).sha;
+    else if(r.status === 401) throw new Error("GitHub did not accept the token. Create a new one.");
+    else if(r.status === 403) throw new Error("The token is not allowed to write to this repository.");
+    else if(r.status !== 404) throw new Error("GitHub error " + r.status + " while reading " + path);
+    const body = {message:msg, content:content, branch:gh.branch}; if(sha) body.sha = sha;
+    const w = await fetch(base + path, {method:"PUT", headers:Object.assign({"Content-Type":"application/json"}, hdr), body:JSON.stringify(body)});
+    if(!w.ok){ let m = ""; try{ m = (await w.json()).message; }catch(e){} throw new Error("Could not save " + path + ": " + (m || w.status)); }
+  }
+  document.querySelectorAll("[data-a=pub]").forEach(b => b.disabled = true);
+  try{
+    say("Publishing...", "");
+    if(photoDirty && pendingPhoto){ D.photoVer = String(Date.now()); await put("masjid.jpg", pendingPhoto.split(",")[1], "Update masjid photo"); photoDirty = false; }
+    if(qrDirty && pendingQR){ D.qrImage = "qr.png"; D.qrVer = String(Date.now()); await put("qr.png", pendingQR.split(",")[1], "Update UPI QR"); qrDirty = false; }
+    await put("data.json", utf8b64(JSON.stringify(D, null, 2)), "Update website details");
+    dirty = false; store.del("jm_draft");
+    say("Published. Your website updates in about 1 to 2 minutes (visitors may need to refresh).", "ok");
+  }catch(err){
+    say(err.message || "Publishing failed. Check your internet and token.", "err");
+  }finally{
+    document.querySelectorAll("[data-a=pub]").forEach(b => b.disabled = false);
+  }
+}
+
+/* ---------- entry points ---------- */
+$("adminLink").addEventListener("click", e => { e.preventDefault(); entry(); });
+if(location.hash === "#admin"){ history.replaceState(null, "", location.pathname + location.search); entry(); }
+else if(sess.get()) showBar();
 </script>
 </body>
 </html>
