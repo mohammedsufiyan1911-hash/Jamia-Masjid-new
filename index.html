@@ -530,6 +530,25 @@ nav .links a{flex:0 0 auto}
 }
 
 </style>
+
+<style id="current-prayer-no-border">
+/* Current prayer: retain a gentle highlight and NOW badge without a green outline. */
+#prayerBody tr.active td {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  box-shadow: none !important;
+}
+#prayerBody tr.active td:first-child,
+#prayerBody tr.active td:last-child {
+  border-radius: 0 !important;
+}
+#prayerBody tr.active {
+  box-shadow: none !important;
+}
+</style>
+
 </head>
 <body>
 
@@ -577,7 +596,7 @@ nav .links a{flex:0 0 auto}
         <thead><tr><th style="text-align:left">Prayer</th><th>Azaan</th><th>Jamaat</th></tr></thead>
         <tbody id="prayerBody"></tbody>
       </table>
-      <p class="note">The green row marks the prayer period currently in progress. Fajr ends at sunrise. Timings may change with the season; please follow the masjid notice board for updates.</p>
+      <p class="note">The NOW label marks the prayer period currently in progress. Fajr ends at sunrise. Timings may change with the season; please follow the masjid notice board for updates.</p>
     </div>
     <div class="jumuah" id="extras"></div>
   </div>
@@ -633,7 +652,7 @@ nav .links a{flex:0 0 auto}
         <div class="row"><span>Branch</span><b id="bBranch">Madiwala</b></div>
         <div class="row"><span>Account number</span><b id="bNo">0000 0000 0000</b></div>
         <div class="row"><span>IFSC</span><b id="bIfsc">XXXX0000000</b></div>
-        <div class="row"><span>UPI ID</span><b id="bUpi">jamiamasjid@upi</b></div>
+        <div class="row"><span>UPI ID</span><b id="bUpi">QR919448382786-1047@unionbankofindia</b></div>
         <div class="btns"><a class="btn" id="payBtn" href="#">Pay Now</a><button class="btn gold" onclick="copyUpi()">Copy UPI ID</button></div>
       </div>
       <div class="card qr" id="qrCard">
