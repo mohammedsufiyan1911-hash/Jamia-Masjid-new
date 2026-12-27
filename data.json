@@ -109,8 +109,8 @@
   "photoVer": "",
   "admin": {
     "user": "admin",
-    "salt": "i1M13qeWcxMqBvq+DI8dQA==",
-    "hash": "EcmVey6uA1uoahOILJWUhrnkfx7t6hTrBT05lVBRBWA=",
+    "salt": "kcRDHbbRCdcaoN9iljyGKg==",
+    "hash": "aL9UusNf1kkL3CFDycRuNgGSz1nohfQUEn6RB2M7t10=",
     "iter": 150000
   }
 }
