@@ -368,6 +368,134 @@ footer p.adl{margin-top:8px}
 .resbox li:last-child{border:0;color:#5b6f94;font-size:.85rem}
 .row2c{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .row2c a.ab{text-decoration:none;display:inline-block}
+
+
+/* =====================================================
+   RESPONSIVE LAYOUT PATCH — phones, tablets and desktops
+   ===================================================== */
+html{width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
+*,*::before,*::after{min-width:0}
+img,video,iframe,canvas,svg{max-width:100%}
+.wrap{width:100%;min-width:0}
+h1,h2,h3,p,a,b,span,td,th,label,button{overflow-wrap:anywhere;word-break:normal}
+section{min-width:0}
+.grid{grid-template-columns:minmax(0,1fr)}
+.two,.dgrid,.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.months{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.fac{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.notices{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card,.big,.nextbox,.photo{min-width:0;max-width:100%}
+.row{align-items:flex-start;min-width:0}
+.row span{flex:1 1 42%;min-width:0}
+.row b{flex:1 1 58%;min-width:0;text-align:right;overflow-wrap:anywhere}
+.ci{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:start}
+.ci>div{min-width:0;overflow-wrap:anywhere}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btns .btn{max-width:100%;white-space:normal;text-align:center}
+.photo img{width:100%;height:auto;object-fit:contain}
+
+/* Tables remain readable and scroll inside their own card, never the page. */
+.card:has(> table),#ramTableCard{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;min-width:430px;table-layout:auto}
+#ramTableCard table{min-width:540px}
+th,td{overflow-wrap:normal;white-space:normal}
+
+/* Navigation can scroll horizontally on narrow screens without pushing the page. */
+nav{width:100%;max-width:100%;}
+nav .wrap{width:100%;min-width:0;gap:10px}
+nav .brand{flex:0 0 auto;max-width:42%;overflow:hidden;text-overflow:ellipsis}
+nav .links{flex:1 1 auto;min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+nav .links a{flex:0 0 auto}
+
+/* Admin dialogs and editor controls */
+.ov{box-sizing:border-box;padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom));align-items:flex-start}
+.box2{min-width:0;max-width:760px;width:100%;max-height:calc(100dvh - 16px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.box2.login{margin:auto}
+.panel .ahead{position:sticky;top:0;z-index:5;min-width:0}
+.panel .ahead b{min-width:0;overflow-wrap:anywhere}
+.panel details,.panel .in,.panel summary{min-width:0;max-width:100%}
+.panel input,.panel textarea,.panel select,.panel button{max-width:100%;min-width:0}
+.g2,.g3{min-width:0}
+.g3>*{min-width:0}
+.lr{min-width:0}
+#adminBar{max-width:calc(100vw - 20px);min-width:0}
+#toast{max-width:calc(100vw - 20px);overflow-wrap:anywhere}
+#resOv{padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
+.resbox{max-height:calc(100dvh - 20px);overflow-y:auto}
+
+@media(max-width:720px){
+  .wrap{padding-left:14px;padding-right:14px}
+  section{padding:38px 0}
+  .two,.dgrid,.cgrid{grid-template-columns:minmax(0,1fr)}
+  .hero{padding-top:42px}
+  .hero h1{font-size:clamp(2rem,9vw,3.2rem);line-height:1.08;overflow-wrap:anywhere}
+  .bismillah{font-size:clamp(1.25rem,6vw,1.7rem)}
+  h2{font-size:clamp(1.55rem,7vw,1.9rem);line-height:1.15}
+  .sub{margin:6px 0 20px;padding:0 4px}
+  .photo{margin-top:24px;border-radius:20px 20px 0 0}
+  .card{padding:17px;border-radius:20px}
+  .big{padding:20px 14px}
+  .row{gap:8px;font-size:.9rem}
+  .row span{flex-basis:40%}
+  .row b{flex-basis:60%}
+  .ci{gap:8px}
+  .btns .btn{flex:1 1 140px}
+  nav{padding:7px 8px 0}
+  nav .wrap{height:auto;min-height:50px;padding:8px 12px;border-radius:20px;align-items:center}
+  nav .brand{font-size:1rem;max-width:34%}
+  nav .links{gap:7px;padding:2px 0}
+  nav .links a{font-size:.78rem;padding:6px 8px}
+  th,td{padding:10px 7px;font-size:.84rem}
+  .big .v{font-size:clamp(1.8rem,8vw,2.2rem)}
+  .jumuah{gap:8px}
+  .chip{max-width:100%;white-space:normal;text-align:center}
+  .panel .ahead{padding:10px 12px;gap:7px;border-radius:18px 18px 0 0}
+  .panel .ahead .ab{padding:9px 11px;font-size:.8rem;white-space:normal}
+  .panel details{margin:10px 10px}
+  .panel summary{padding:12px;font-size:.93rem}
+  .panel .in{padding:0 12px 14px}
+  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3 .pn{grid-column:1/-1}
+  .lr.fr{grid-template-columns:44px minmax(0,1fr) 38px}
+  .lr.fr input:nth-child(3){grid-column:2}
+  .lr.fr .x{grid-column:3;grid-row:1}
+  .row2{justify-content:stretch}
+  .row2 .ab{flex:1 1 130px}
+  .afoot{padding:6px 12px 18px}
+  #adminBar{bottom:max(10px,env(safe-area-inset-bottom));gap:6px;padding:7px 9px;font-size:.78rem}
+  #adminBar .ab{padding:8px 11px;font-size:.8rem}
+}
+
+@media(max-width:390px){
+  .wrap{padding-left:11px;padding-right:11px}
+  nav .wrap{padding:7px 9px;gap:7px}
+  nav .brand{font-size:.9rem;max-width:31%}
+  nav .links{gap:4px}
+  nav .links a{font-size:.72rem;padding:5px 6px}
+  .card{padding:14px}
+  .row{font-size:.82rem}
+  .btn{padding:10px 14px;font-size:.86rem}
+  .panel .ahead b{font-size:1rem}
+  .panel .ahead .ab{font-size:.75rem;padding:8px 9px}
+  .g3{gap:7px}
+  .g3 .pn{font-size:.85rem}
+  .panel details{margin:8px}
+  .panel .in{padding:0 9px 12px}
+}
+
+@media(min-width:721px) and (max-width:1024px){
+  .wrap{padding-left:22px;padding-right:22px}
+  .two,.dgrid,.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  nav .links{gap:9px}
+  nav .links a{font-size:.8rem}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 <body>
@@ -806,7 +934,7 @@ const sess = {
 
 /* GitHub publish settings (kept only on this device) */
 function ghDefaults(){
-  let owner = "mohammedsufiyan1911-hash", repo = "Jamia-Masjid";
+  let owner = "mohammedsufiyan1911-hash", repo = "Jamia-Masjid-new";
   if(/\.github\.io$/i.test(location.hostname)){
     owner = location.hostname.split(".")[0];
     const seg = location.pathname.split("/")[1]; if(seg && !/\.html?$/i.test(seg)) repo = seg;
