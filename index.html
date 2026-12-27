@@ -709,7 +709,7 @@ const DEFAULTS = {
   email: "info@example.com",
   imam: "Imam name, Secretary name",
 
-  upi: "jamiamasjid@upi",
+  upi: "QR919448382786-1047@unionbankofindia",
   upiName: "Jamia Masjid Madiwala",
   bank: { name:"Jamia Masjid Madiwala", bank:"Union Bank of India", branch:"Madiwala", no:"520101029941047", ifsc:"UBIN0912280" },
   qrImage: "", qrVer: "",
@@ -956,7 +956,7 @@ function copyUpi(){
 /* Donation payment guard: only launch a payment app when a real UPI ID is configured. */
 function startDonation(event){
   const upi = String(D && D.upi || "").trim();
-  if(!upi || !/^[\w.-]+@[\w.-]+$/.test(upi) || /example|yourupi|jamiamasjid@upi/i.test(upi)){
+  if(!upi || !/^[\w.-]+@[\w.-]+$/.test(upi) || /example|yourupi/i.test(upi)){
     event.preventDefault();
     alert("Online payment is not configured yet. Please ask the masjid admin to enter and save the correct UPI ID in Admin → Bank & Donations.");
     return;
