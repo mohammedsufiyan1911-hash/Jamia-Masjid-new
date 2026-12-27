@@ -1438,11 +1438,65 @@ window.jmFirebaseSignIn = async (email, password) => {
 window.jmFirebaseSignOut = () => signOut(auth);
 window.jmFirebaseSendVerification = user => sendEmailVerification(user);
 
+/*
+ * Firestore compatibility:
+ * Firestore supports arrays of values/maps, but it does NOT support
+ * arrays nested inside another array. The admin editor uses facility rows
+ * as [icon, title, description], so convert those rows to maps for storage.
+ * When loading, convert both the new map format and any older row format
+ * back to the array format expected by the existing page/admin editor.
+ */
+function facilitiesForFirestore(items) {
+  if (!Array.isArray(items)) return [];
+  return items.map((item) => {
+    if (Array.isArray(item)) {
+      return {
+        icon: String(item[0] ?? ""),
+        title: String(item[1] ?? ""),
+        description: String(item[2] ?? "")
+      };
+    }
+    if (item && typeof item === "object") {
+      return {
+        icon: String(item.icon ?? ""),
+        title: String(item.title ?? ""),
+        description: String(item.description ?? "")
+      };
+    }
+    return { icon: "", title: String(item ?? ""), description: "" };
+  });
+}
+
+function facilitiesForPage(items) {
+  if (!Array.isArray(items)) return [];
+  return items.map((item) => {
+    if (Array.isArray(item)) {
+      return [
+        String(item[0] ?? ""),
+        String(item[1] ?? ""),
+        String(item[2] ?? "")
+      ];
+    }
+    if (item && typeof item === "object") {
+      return [
+        String(item.icon ?? ""),
+        String(item.title ?? ""),
+        String(item.description ?? "")
+      ];
+    }
+    return ["", String(item ?? ""), ""];
+  });
+}
+
 window.jmLoadSiteData = async () => {
   const snapshot = await getDoc(doc(db, "public", "site"));
   window.jmFirestoreLoaded = true;
   if(snapshot.exists()){
-    window.setJamiaData(window.merge(window.clone(window.DEFAULTS), snapshot.data()));
+    const remoteData = snapshot.data();
+    if (remoteData && Array.isArray(remoteData.facilities)) {
+      remoteData.facilities = facilitiesForPage(remoteData.facilities);
+    }
+    window.setJamiaData(window.merge(window.clone(window.DEFAULTS), remoteData));
     window.renderAll();
     window.loadPhoto();
   }
@@ -1453,8 +1507,14 @@ window.jmFirebaseSaveSiteData = async data => {
   if(!user || !user.emailVerified || user.email !== ADMIN_EMAIL){
     throw new Error("Sign in with the verified administrator account before saving.");
   }
+
+  // Clone so the live admin editor data is never mutated by serialization.
   const cleanData = JSON.parse(JSON.stringify(data));
   delete cleanData.admin;
+
+  // Replace nested facility arrays with Firestore-supported array-of-maps.
+  cleanData.facilities = facilitiesForFirestore(cleanData.facilities);
+
   await setDoc(doc(db, "public", "site"), cleanData);
 };
 
