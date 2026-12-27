@@ -335,6 +335,30 @@ footer p.adl{margin-top:8px}
   #adminBar{width:calc(100% - 24px);justify-content:space-between}
   .ov{padding:8px}
 }
+
+#toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);z-index:400;display:none;align-items:flex-start;gap:12px;
+  width:min(560px,calc(100% - 24px));padding:14px 16px;border-radius:18px;font:600 .92rem/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;
+  background:#fff;color:#10264d;border:1px solid #dbe7fa;box-shadow:0 16px 44px rgba(10,30,70,.4)}
+#toast.show{display:flex}
+#toast.ok{background:#e4f7ea;color:#16572f;border-color:#b6e3c5}
+#toast.err{background:#fff0ef;color:#a3261b;border-color:#f3c0bb}
+#toast span{flex:1}
+#toast button{border:0;background:transparent;color:inherit;font-size:1.1rem;cursor:pointer;padding:0 2px;line-height:1}
+
+#resOv{position:fixed;inset:0;z-index:500;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(10,30,70,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#resOv.show{display:flex}
+.resbox{width:100%;max-width:440px;background:#fff;color:#10264d;border-radius:26px;padding:28px 22px 22px;text-align:center;box-shadow:0 30px 80px rgba(10,30,70,.5);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.resic{width:76px;height:76px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:2.6rem;font-weight:700;color:#fff}
+.resbox.good .resic{background:linear-gradient(145deg,#4cd37b,#1f9d55);box-shadow:0 10px 26px rgba(31,157,85,.4)}
+.resbox.bad .resic{background:linear-gradient(145deg,#ff7b6e,#d33a2c);box-shadow:0 10px 26px rgba(211,58,44,.4)}
+.resbox h3{font-size:1.7rem;color:#0d2f66;margin-bottom:8px}
+.resbox ul{list-style:none;text-align:left;font-size:.92rem;margin:10px 0 16px}
+.resbox li{padding:7px 0;border-bottom:1px dashed #dbe7fa;color:#10264d}
+.resbox li:last-child{border:0;color:#5b6f94;font-size:.85rem}
+.row2c{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.row2c a.ab{text-decoration:none;display:inline-block}
 </style>
 </head>
 <body>
@@ -867,6 +891,7 @@ function panelHTML(){
   + '<div class="ahead"><b>Admin panel</b><span class="grow"></span>'
   +   '<button class="ab s" data-a="close">Close &amp; preview</button><button class="ab p" data-a="pub">Publish live</button><button class="ab d" data-a="out">Logout</button></div>'
   + '<div id="pubMsg" class="pmsg" role="status"></div>'
+  + '<p class="hint" id="lastPub" style="margin:8px 18px 0">'+(store.get("jm_last") ? "Last published: " + esc(store.get("jm_last")) : "Not published from this device yet.")+'</p>'
 
   + '<details open><summary>Masjid details</summary><div class="in">'
   +   fld("Masjid name","name") + fld("Location (shown under the name)","location") + fld("Full address","address") + fld("Google Maps search text","mapQuery","Jamia Masjid Madiwala Bangalore")
@@ -935,7 +960,32 @@ function updatePhotoPrev(){
   const src = pendingPhoto || ($("photoBox").querySelector("img") || {}).src;
   if(src){ p.src = src; p.style.display = "block"; } else p.style.display = "none";
 }
-function say(t, kind){ const m = $("pubMsg"); if(m){ m.textContent = t; m.className = "pmsg " + (kind||""); } }
+function showResult(good, title, lines, link){
+  const t = $("toast"); if(t) t.classList.remove("show");
+  let o = $("resOv");
+  if(!o){ o = document.createElement("div"); o.id = "resOv"; document.body.appendChild(o);
+    o.addEventListener("click", e => { if(e.target === o || e.target.dataset.close) o.classList.remove("show"); }); }
+  o.innerHTML = '<div class="resbox ' + (good ? "good" : "bad") + '" role="alertdialog" aria-live="assertive">'
+    + '<div class="resic">' + (good ? "✓" : "!") + '</div><h3>' + esc(title) + '</h3>'
+    + '<ul>' + lines.map(l => '<li>' + esc(l) + '</li>').join("") + '</ul>'
+    + '<div class="row2c">' + (link ? '<a class="ab s" href="' + esc(link) + '" target="_blank" rel="noopener">View on GitHub</a>' : '')
+    + (good ? '<a class="ab s" href="./" target="_blank" rel="noopener">Open website</a>' : '')
+    + '<button type="button" class="ab p" data-close="1">OK</button></div></div>';
+  o.className = "show";
+}
+let toastTimer = null;
+function say(t, kind){
+  const m = $("pubMsg"); if(m){ m.textContent = t; m.className = "pmsg " + (kind||""); }
+  let el = $("toast");
+  if(!el){
+    el = document.createElement("div"); el.id = "toast"; el.setAttribute("role","status");
+    el.innerHTML = '<span id="toastTxt"></span><button type="button" id="toastX" aria-label="Close">✕</button>';
+    document.body.appendChild(el); $("toastX").onclick = () => el.classList.remove("show");
+  }
+  $("toastTxt").textContent = t; el.className = "show " + (kind || "");
+  clearTimeout(toastTimer);
+  if(kind === "ok") toastTimer = setTimeout(() => el.classList.remove("show"), 9000);
+}
 
 /* ---------- panel events ---------- */
 function onPanelInput(e){
@@ -1020,7 +1070,7 @@ async function publish(){
   const bad = validate();
   if(bad.length){ say("Please fix these times or fields (use e.g. 5:15 AM): " + bad.join(", "), "err"); return; }
   const gh = saveGHFromInputs();
-  if(!gh.token){ say("Add your GitHub token first (Publishing section below).", "err"); const s = $("pubSec"); if(s){ s.open = true; s.scrollIntoView({behavior:"smooth"}); } return; }
+  if(!gh.token){ say("Publishing is not set up yet. Open the Publishing section, paste your GitHub token, then press Publish live again.", "err"); const s = $("pubSec"); if(s){ s.open = true; s.scrollIntoView({behavior:"smooth"}); } return; }
   const base = "https://api.github.com/repos/" + encodeURIComponent(gh.owner) + "/" + encodeURIComponent(gh.repo) + "/contents/";
   const hdr = {"Authorization":"Bearer " + gh.token, "Accept":"application/vnd.github+json", "X-GitHub-Api-Version":"2022-11-28"};
   async function put(path, content, msg){
@@ -1032,17 +1082,43 @@ async function publish(){
     const body = {message:msg, content:content, branch:gh.branch}; if(sha) body.sha = sha;
     const w = await fetch(base + path, {method:"PUT", headers:Object.assign({"Content-Type":"application/json"}, hdr), body:JSON.stringify(body)});
     if(!w.ok){ let m = ""; try{ m = (await w.json()).message; }catch(e){} throw new Error("Could not save " + path + ": " + (m || w.status)); }
+    try{ return await w.json(); }catch(e){ return {}; }
   }
   document.querySelectorAll("[data-a=pub]").forEach(b => b.disabled = true);
   try{
-    say("Publishing...", "");
-    if(photoDirty && pendingPhoto){ D.photoVer = String(Date.now()); await put("masjid.jpg", pendingPhoto.split(",")[1], "Update masjid photo"); photoDirty = false; }
-    if(qrDirty && pendingQR){ D.qrImage = "qr.png"; D.qrVer = String(Date.now()); await put("qr.png", pendingQR.split(",")[1], "Update UPI QR"); qrDirty = false; }
-    await put("data.json", utf8b64(JSON.stringify(D, null, 2)), "Update website details");
+    say("Publishing... checking your GitHub settings", "");
+    const rr = await fetch("https://api.github.com/repos/" + encodeURIComponent(gh.owner) + "/" + encodeURIComponent(gh.repo), {headers:hdr});
+    if(rr.status === 401) throw new Error("GitHub did not accept the token (wrong, expired or revoked). Create a new token and paste it in Publishing.");
+    if(rr.status === 404) throw new Error("Repository '" + gh.owner + "/" + gh.repo + "' was not found, or the token has no access to it. Check the username and repository name in Publishing, and that the token was created for this repository.");
+    if(!rr.ok) throw new Error("GitHub error " + rr.status + ". Please try again in a minute.");
+    const info = await rr.json();
+    if(info.permissions && info.permissions.push === false) throw new Error("This token can only read the repository. Create a new token with Contents: Read and write.");
+    say("Publishing... saving your changes", "");
+    const saved = ["Website details (timings, contact, bank, facilities, notices)"];
+    if(photoDirty && pendingPhoto){ D.photoVer = String(Date.now()); await put("masjid.jpg", pendingPhoto.split(",")[1], "Update masjid photo"); photoDirty = false; saved.push("Masjid photo"); }
+    if(qrDirty && pendingQR){ D.qrImage = "qr.png"; D.qrVer = String(Date.now()); await put("qr.png", pendingQR.split(",")[1], "Update UPI QR"); qrDirty = false; saved.push("UPI QR image"); }
+    const text = JSON.stringify(D, null, 2);
+    const res = await put("data.json", utf8b64(text), "Update website details");
     dirty = false; store.del("jm_draft");
-    say("Published. Your website updates in about 1 to 2 minutes (visitors may need to refresh).", "ok");
+
+    /* double-check: read the file back from GitHub and compare */
+    let verified = false;
+    try{
+      const rb = await fetch(base + "data.json?ref=" + encodeURIComponent(gh.branch) + "&t=" + Date.now(), {headers:hdr});
+      if(rb.ok){ const j = await rb.json(); verified = atob(String(j.content || "").replace(/\s/g, "")) === unescape(encodeURIComponent(text)); }
+    }catch(e){}
+
+    const when = new Date().toLocaleString("en-IN", {day:"numeric", month:"short", year:"numeric", hour:"numeric", minute:"2-digit"});
+    store.set("jm_last", when); const lp = $("lastPub"); if(lp) lp.textContent = "Last published: " + when;
+    say("Published successfully.", "ok");
+    showResult(true, "Successfully updated!", saved.map(x => "✓ " + x).concat(
+      [verified ? "✓ Checked on GitHub: the saved file matches your changes" : "Saved to GitHub (could not double-check right now)",
+       "Your website shows the changes in about 1 to 2 minutes. Reload the page after that.", "Published: " + when]),
+      (res && res.commit && res.commit.html_url) || "");
   }catch(err){
-    say(err.message || "Publishing failed. Check your internet and token.", "err");
+    const em = /Failed to fetch|NetworkError|Load failed/i.test(err.message || "") ? "Could not reach GitHub. Check your internet connection and try again." : (err.message || "Publishing failed. Check your internet and token.");
+    say(em, "err");
+    showResult(false, "Not updated", [em, "Nothing on your live website was changed. Your edits are still here, so fix the problem and press Publish live again."], "");
   }finally{
     document.querySelectorAll("[data-a=pub]").forEach(b => b.disabled = false);
   }
