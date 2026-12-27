@@ -61,7 +61,11 @@ th,td{padding:14px 10px;text-align:center;border-bottom:1px solid var(--line)}
 th{font-size:.75rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:600}
 td.n{text-align:left;font-weight:600;color:var(--green)}
 td.j{font-weight:600}
-tr.active td{background:#fbf3d9}
+tr.active td{background:#e3f6e9;color:#145b35;font-weight:700;border-top:2px solid #269b59;border-bottom:2px solid #269b59}
+tr.active td:first-child{border-left:4px solid #239653}
+tr.active td:last-child{border-right:4px solid #239653}
+tr.active td.n::after{content:"  NOW";display:inline-block;margin-left:7px;padding:3px 7px;border-radius:999px;background:#239653;color:#fff;font-size:.62rem;letter-spacing:.5px;vertical-align:middle}
+tr.active{box-shadow:0 3px 12px rgba(35,150,83,.10)}
 tr:last-child td{border-bottom:0}
 .note{font-size:.82rem;color:var(--muted);margin-top:12px;text-align:center}
 .jumuah{margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
@@ -496,6 +500,35 @@ nav .links a{flex:0 0 auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+
+/* Final prayer-table and donation usability fixes */
+#prayer .card{overflow:visible;max-width:100%}
+#prayer table{width:100%;min-width:0!important;table-layout:fixed;border-collapse:collapse}
+#prayer th,#prayer td{padding:clamp(7px,2.2vw,13px) clamp(4px,1.8vw,10px);font-size:clamp(.76rem,2.7vw,.95rem);white-space:normal;overflow-wrap:anywhere;text-align:center}
+#prayer th:first-child,#prayer td:first-child{text-align:left;width:30%}
+#prayer th:nth-child(2),#prayer td:nth-child(2),
+#prayer th:nth-child(3),#prayer td:nth-child(3){width:35%}
+#prayer .card{padding:clamp(10px,3vw,22px)}
+#prayer .note{font-size:clamp(.72rem,2.5vw,.86rem);line-height:1.45}
+.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dgrid>.card{min-width:0}
+.donate .row{align-items:flex-start;flex-wrap:wrap}
+.donate .row span{flex:0 0 38%}
+.donate .row b{flex:1 1 58%;min-width:0;overflow-wrap:anywhere;text-align:right}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btns .btn{flex:1 1 140px;text-align:center}
+#payBtn,#payBtn2{min-width:130px;text-align:center}
+@media(max-width:560px){
+ .dgrid{grid-template-columns:minmax(0,1fr)}
+ #prayer .card{padding:9px}
+ #prayer th:first-child,#prayer td:first-child{width:27%}
+ #prayer th:nth-child(2),#prayer td:nth-child(2),
+ #prayer th:nth-child(3),#prayer td:nth-child(3){width:36.5%}
+ .donate .row{gap:5px}
+ .donate .row span{flex-basis:34%}
+ .donate .row b{flex-basis:62%}
+}
+
 </style>
 </head>
 <body>
@@ -544,7 +577,7 @@ nav .links a{flex:0 0 auto}
         <thead><tr><th style="text-align:left">Prayer</th><th>Azaan</th><th>Jamaat</th></tr></thead>
         <tbody id="prayerBody"></tbody>
       </table>
-      <p class="note">Timings may change with the season. Please follow the masjid notice board for updates.</p>
+      <p class="note">The green row marks the prayer period currently in progress. Fajr ends at sunrise. Timings may change with the season; please follow the masjid notice board for updates.</p>
     </div>
     <div class="jumuah" id="extras"></div>
   </div>
@@ -664,6 +697,8 @@ const DEFAULTS = {
     Isha:    { azan:"8:15 PM",  jamaat:"8:30 PM" }
   },
   jumuah: { azan:"12:30 PM", jamaat:"2:00 PM" },
+  /* Approximate Bengaluru sunrise; update this in Admin as the season changes. */
+  sunrise: "6:30 AM",
   sehriEnds: "5:15 AM",
   iftar: "5:54 PM",
   extras: ["Jumu'ah Azaan: 12:30 PM", "Jumu'ah Jamaat: 2:00 PM", "Eid Namaz: announced before Eid"],
@@ -778,6 +813,25 @@ function timesFor(n){
   if(n === "Dhuhr" && new Date().getDay() === 5) return {name:"Jumu'ah", azan:D.jumuah.azan, jamaat:D.jumuah.jamaat};
   return {name:NAMES[n], azan:D.prayers[n].azan, jamaat:D.prayers[n].jamaat};
 }
+function prayerWindow(n){
+  const now = new Date();
+  const idx = ORDER.indexOf(n);
+  const startText = timesFor(n).azan;
+  const start = at(startText);
+  let end;
+  if(n === "Fajr"){
+    end = at(D.sunrise || "6:30 AM");
+  } else if(n === "Isha"){
+    end = at(D.prayers.Fajr.azan);
+    if(now < start) start.setDate(start.getDate()-1); // Isha from yesterday remains active until today's Fajr.
+    else end.setDate(end.getDate()+1);
+  } else {
+    end = at(timesFor(ORDER[idx+1]).azan);
+  }
+  // If an entered end time is earlier than its start, treat it as next day.
+  if(end <= start) end.setDate(end.getDate()+1);
+  return {start,end,active:now >= start && now < end};
+}
 function tick(){
   const now = new Date();
   let next = null, tomorrow = false;
@@ -787,7 +841,11 @@ function tick(){
   const diff = Math.max(0, next.d - now);
   const h = Math.floor(diff/3600000), m = Math.floor(diff%3600000/60000), s = Math.floor(diff%60000/1000);
   $("nextCd").textContent = "in " + (h ? h+"h " : "") + m + "m " + pad(s) + "s";
-  document.querySelectorAll("#prayerBody tr").forEach(r => r.classList.toggle("active", !tomorrow && r.dataset.n === next.n));
+  document.querySelectorAll("#prayerBody tr").forEach(r => {
+    const w = prayerWindow(r.dataset.n);
+    r.classList.toggle("active", w.active);
+    r.setAttribute("aria-current", w.active ? "time" : "false");
+  });
 }
 setInterval(tick, 1000);
 
@@ -893,6 +951,27 @@ function copyUpi(){
   const done = () => alert("UPI ID copied: " + D.upi);
   if(navigator.clipboard){ navigator.clipboard.writeText(D.upi).then(done, done); } else { done(); }
 }
+
+
+/* Donation payment guard: only launch a payment app when a real UPI ID is configured. */
+function startDonation(event){
+  const upi = String(D && D.upi || "").trim();
+  if(!upi || !/^[\w.-]+@[\w.-]+$/.test(upi) || /example|yourupi|jamiamasjid@upi/i.test(upi)){
+    event.preventDefault();
+    alert("Online payment is not configured yet. Please ask the masjid admin to enter and save the correct UPI ID in Admin → Bank & Donations.");
+    return;
+  }
+  const url = "upi://pay?pa=" + encodeURIComponent(upi) +
+    "&pn=" + encodeURIComponent(D.upiName || D.name || "Jamia Masjid") + "&cu=INR";
+  event.preventDefault();
+  window.location.href = url;
+}
+document.addEventListener("DOMContentLoaded", () => {
+  ["payBtn","payBtn2"].forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.addEventListener("click", startDonation);
+  });
+});
 
 /* ---------- start: show defaults at once, then load saved data.json ---------- */
 renderAll(); loadPhoto();
@@ -1052,6 +1131,8 @@ function panelHTML(){
   +   '<div class="g3 gh"><div></div><div>Azaan</div><div>Jamaat</div></div>'
   +   PR.map(p => '<div class="g3"><div class="pn">'+p[1]+'</div>'+tin("prayers."+p[0]+".azan")+tin("prayers."+p[0]+".jamaat")+'</div>').join("")
   +   '<div class="g3"><div class="pn">Jumu\'ah (Friday)</div>'+tin("jumuah.azan")+tin("jumuah.jamaat")+'</div>'
+  +   '<label class="fl"><span>Sunrise (Fajr highlight ends)</span>'+tin("sunrise")+'</label>'
+  +   '<p class="hint">The current prayer row is highlighted automatically from its Azaan start until its end: Fajr ends at sunrise; Dhuhr at Asr; Asr at Maghrib; Maghrib at Isha; Isha at the next Fajr. Update Sunrise as the season changes.</p>'
   +   '<label class="fl"><span>Extra lines under the table (one per line)</span><textarea data-extras rows="3">'+esc(D.extras.join("\n"))+'</textarea></label>'
   +   '<p class="hint">Tap each time field and choose the hour and minute. Your selection is saved in AM/PM format automatically.</p>'
   + '</div></details>'
@@ -1209,7 +1290,7 @@ function validate(){
   const bad = [];
   const chk = (p, label) => { const v = normTime(getPath(D, p)); if(v) setPath(D, p, v); else bad.push(label); };
   ORDER.forEach(n => { chk("prayers."+n+".azan", NAMES[n]+" azaan"); chk("prayers."+n+".jamaat", NAMES[n]+" jamaat"); });
-  chk("jumuah.azan", "Jumu'ah azaan"); chk("jumuah.jamaat", "Jumu'ah jamaat"); chk("sehriEnds", "Sehri"); chk("iftar", "Iftar");
+  chk("jumuah.azan", "Jumu'ah azaan"); chk("jumuah.jamaat", "Jumu'ah jamaat"); chk("sunrise", "Sunrise (Fajr highlight end)"); chk("sehriEnds", "Sehri"); chk("iftar", "Iftar");
   if(!String(D.name).trim()) bad.push("Masjid name");
   if(!D.admin.user.trim()) bad.push("Admin username");
   return bad;
