@@ -996,7 +996,7 @@ document.addEventListener("DOMContentLoaded", () => {
 renderAll(); loadPhoto();
 fetch("data.json?t=" + Date.now(), {cache:"no-store"})
   .then(r => r.ok ? r.json() : null)
-  .then(j => { if(j && typeof j === "object" && !dirty){ D = merge(clone(DEFAULTS), j); renderAll(); loadPhoto(); } })
+  .then(j => { if(j && typeof j === "object" && !dirty && !window.jmFirestoreLoaded){ D = merge(clone(DEFAULTS), j); renderAll(); loadPhoto(); } })
   .catch(() => {});
 
 /* scroll reveal (with failsafe) */
@@ -1010,6 +1010,15 @@ fetch("data.json?t=" + Date.now(), {cache:"no-store"})
 /* ============================================================
    ADMIN
    ============================================================ */
+// Hooks used by the Firebase module below.
+window.DEFAULTS = DEFAULTS;
+window.clone = clone;
+window.merge = merge;
+window.renderAll = renderAll;
+window.loadPhoto = loadPhoto;
+window.setJamiaData = value => { D = value; window.D = D; };
+window.D = D;
+
 const b64 = buf => { let s = ""; new Uint8Array(buf).forEach(x => s += String.fromCharCode(x)); return btoa(s); };
 const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function pbkdf2(pw, saltB64, iter){
@@ -1025,10 +1034,7 @@ const store = {
   set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} },
   del(k){ try{ localStorage.removeItem(k); }catch(e){} }
 };
-const sess = {
-  get(){ try{ return sessionStorage.getItem("jm_admin") === "1"; }catch(e){ return false; } },
-  set(v){ try{ v ? sessionStorage.setItem("jm_admin","1") : sessionStorage.removeItem("jm_admin"); }catch(e){} }
-};
+const sess = { get(){ return !!(window.jmFirebaseUser && window.jmFirebaseUser.emailVerified); }, set(v){ /* Firebase manages the session. */ } };
 
 /* GitHub publish settings (kept only on this device) */
 function ghDefaults(){
@@ -1060,7 +1066,7 @@ function mount(){
   r.innerHTML =
     '<div class="ov" id="loginOv"><form class="box2 login" id="loginForm" autocomplete="off">'
     + '<h3>Admin login</h3><p class="hint">Only the masjid admin can edit this website.</p>'
-    + '<label class="fl"><span>Username</span><input id="lgUser" autocomplete="username" autocapitalize="none"></label>'
+    + '<label class="fl"><span>Admin email</span><input id="lgUser" type="email" autocomplete="username" autocapitalize="none" required></label>'
     + '<label class="fl"><span>Password</span><input id="lgPass" type="password" autocomplete="current-password"></label>'
     + '<div id="lgMsg" class="pmsg"></div>'
     + '<div class="row2"><button type="button" class="ab s" id="lgCancel">Cancel</button><button type="submit" class="ab p">Login</button></div>'
@@ -1083,23 +1089,43 @@ function entry(){ if(sess.get()){ showBar(); openPanel(); } else openLogin(); }
 let fails = 0, lockUntil = 0;
 async function doLogin(){
   const msg = $("lgMsg");
-  if(Date.now() < lockUntil){ msg.textContent = "Too many attempts. Try again in " + Math.ceil((lockUntil-Date.now())/1000) + "s."; return; }
-  if(!(window.crypto && crypto.subtle)){ msg.textContent = "Login needs a secure page. Please use your https link."; return; }
-  msg.textContent = "Checking...";
-  let ok = false; try{ ok = await checkLogin($("lgUser").value, $("lgPass").value); }catch(e){}
-  if(ok){
-    fails = 0; sess.set(true); closeLogin(); showBar();
-    const d = store.get("jm_draft");
-    if(d && confirm("You have unpublished changes saved on this device. Load them?")){ try{ D = merge(D, JSON.parse(d)); dirty = true; renderAll(); loadPhoto(); }catch(e){} }
+  const email = $("lgUser").value.trim().toLowerCase();
+  const password = $("lgPass").value;
+  if(email !== "mohammedsufiyan1911@gmail.com"){
+    msg.textContent = "This email is not authorized for the masjid admin account.";
+    return;
+  }
+  if(!window.jmFirebaseAuthReady){
+    msg.textContent = "Firebase is still loading. Please wait a moment and try again.";
+    return;
+  }
+  msg.textContent = "Signing in securely...";
+  try{
+    await window.jmFirebaseAuthReady;
+    const user = await window.jmFirebaseSignIn(email, password);
+    if(!user.emailVerified){
+      try{ await window.jmFirebaseSendVerification(user); }catch(e){}
+      await window.jmFirebaseSignOut();
+      msg.textContent = "Please verify your email using the link sent to your inbox, then sign in again.";
+      return;
+    }
+    window.jmFirebaseUser = user;
+    fails = 0;
+    closeLogin();
+    showBar();
+    await window.jmLoadSiteData();
     openPanel();
-  }else{
-    fails++;
-    if(fails >= 5){ lockUntil = Date.now() + 30000; fails = 0; msg.textContent = "Too many attempts. Wait 30 seconds."; }
-    else msg.textContent = "Wrong username or password.";
+  }catch(err){
+    const code = err && err.code ? err.code : "";
+    msg.textContent = code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found"
+      ? "Incorrect email or password."
+      : (code === "auth/too-many-requests" ? "Too many attempts. Please try again later." : (err.message || "Could not sign in. Check your connection and try again."));
   }
 }
-function logout(){
-  sess.set(false); closePanel(); const b = $("adminBar"); if(b) b.remove(); lockScroll(false);
+async function logout(){
+  try{ if(window.jmFirebaseSignOut) await window.jmFirebaseSignOut(); }catch(e){}
+  window.jmFirebaseUser = null;
+  closePanel(); const b = $("adminBar"); if(b) b.remove(); lockScroll(false);
 }
 function showBar(){
   if($("adminBar")) return;
@@ -1108,6 +1134,7 @@ function showBar(){
   b.addEventListener("click", e => { const a = e.target.dataset.a; if(a) act(a); });
   document.body.appendChild(b);
 }
+window.jmShowAdminBar = showBar;
 function act(a){
   if(a === "edit") openPanel();
   else if(a === "close") closePanel();
@@ -1184,14 +1211,6 @@ function panelHTML(){
   + '<details><summary>Masjid photo</summary><div class="in">'
   +   '<input type="file" accept="image/*" id="photoFile"><p class="hint">Pick a clear, bright photo. It is resized automatically and saved as masjid.jpg when you publish.</p>'
   +   '<img id="photoPrev" class="prev" alt="" style="display:none">'
-  + '</div></details>'
-
-  + '<details><summary>Admin login</summary><div class="in">'
-  +   fld("Username","admin.user")
-  +   '<label class="fl"><span>New password (min 8 characters)</span><input type="password" id="npw" autocomplete="new-password"></label>'
-  +   '<label class="fl"><span>Repeat new password</span><input type="password" id="npw2" autocomplete="new-password"></label>'
-  +   '<div class="row2"><button type="button" class="ab s" data-a2="pw">Set new password</button></div>'
-  +   '<p class="hint">Changes to the login take effect for everyone after you publish.</p>'
   + '</div></details>'
 
   + '<details id="pubSec"><summary>Publishing (one-time setup)</summary><div class="in">'
@@ -1276,16 +1295,6 @@ async function onPanelClick(e){
   else if(d.a2 === "ghSave"){ saveGHFromInputs(); say("Publishing settings saved on this device.", "ok"); }
   else if(d.a2 === "ghForget"){ store.del("jm_gh"); $("ghToken").value = ""; say("Token removed from this device.", "ok"); }
   else if(d.a2 === "discard"){ if(confirm("Discard all unpublished changes and reload?")){ store.del("jm_draft"); location.reload(); } }
-  else if(d.a2 === "pw"){
-    const a = $("npw").value, b = $("npw2").value;
-    if(a.length < 8) return say("Password must be at least 8 characters.", "err");
-    if(a !== b) return say("The two passwords do not match.", "err");
-    if(!(window.crypto && crypto.subtle)) return say("Needs a secure (https) page.", "err");
-    const salt = b64(crypto.getRandomValues(new Uint8Array(16)));
-    D.admin.salt = salt; D.admin.iter = 150000; D.admin.hash = await pbkdf2(a, salt, 150000);
-    $("npw").value = $("npw2").value = ""; changed();
-    say("New password set. Press Publish live to save it.", "ok");
-  }
 }
 
 /* ---------- image processing ---------- */
@@ -1321,6 +1330,27 @@ async function publish(){
   const bad = validate();
   if(bad.length){ say("Please fix these times or fields (use e.g. 5:15 AM): " + bad.join(", "), "err"); return; }
   const gh = saveGHFromInputs();
+  try{
+    if(!window.jmFirebaseSaveSiteData) throw new Error("Firebase is not ready. Refresh the page and try again.");
+    await window.jmFirebaseSaveSiteData(D);
+    dirty = false; store.del("jm_draft");
+    say("Website content saved securely to Firebase.", "ok");
+    if(!gh.token && !photoDirty && !qrDirty){
+      const when = new Date().toLocaleString("en-IN", {day:"numeric", month:"short", year:"numeric", hour:"numeric", minute:"2-digit"});
+      store.set("jm_last", when);
+      const lp = $("lastPub"); if(lp) lp.textContent = "Last saved to Firebase: " + when;
+      showResult(true, "Website content saved!", [
+        "Prayer timings, Sehri/Iftar, announcements, facilities, donation and contact details are saved in Firebase.",
+        "Visitors will see the updated content when the page reloads.",
+        "Photo and QR image uploads still use the existing GitHub publishing setup."
+      ], "");
+      return;
+    }
+  }catch(err){
+    say(err.message || "Could not save to Firebase.", "err");
+    showResult(false, "Firebase save failed", [err.message || "Please check your Firebase connection and security rules."], "");
+    return;
+  }
   if(!gh.token){ say("Publishing is not set up yet. Open the Publishing section, paste your GitHub token, then press Publish live again.", "err"); const s = $("pubSec"); if(s){ s.open = true; s.scrollIntoView({behavior:"smooth"}); } return; }
   const base = "https://api.github.com/repos/" + encodeURIComponent(gh.owner) + "/" + encodeURIComponent(gh.repo) + "/contents/";
   const hdr = {"Authorization":"Bearer " + gh.token, "Accept":"application/vnd.github+json", "X-GitHub-Api-Version":"2022-11-28"};
@@ -1380,5 +1410,65 @@ $("adminLink").addEventListener("click", e => { e.preventDefault(); entry(); });
 if(location.hash === "#admin"){ history.replaceState(null, "", location.pathname + location.search); entry(); }
 else if(sess.get()) showBar();
 </script>
-</body>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, sendEmailVerification, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAhRz_mlmv0Vm-LRhKoUAEKMbF85RQ_hvw",
+  authDomain: "jamia-masjid-9a540.firebaseapp.com",
+  projectId: "jamia-masjid-9a540",
+  storageBucket: "jamia-masjid-9a540.firebasestorage.app",
+  messagingSenderId: "190538634230",
+  appId: "1:190538634230:web:d7f43c5fb41860967b2dd7"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const ADMIN_EMAIL = "mohammedsufiyan1911@gmail.com";
+
+window.jmFirebaseUser = null;
+window.jmFirebaseSignIn = async (email, password) => {
+  if(email.toLowerCase() !== ADMIN_EMAIL) throw new Error("This email is not authorized.");
+  return (await signInWithEmailAndPassword(auth, email, password)).user;
+};
+window.jmFirebaseSignOut = () => signOut(auth);
+window.jmFirebaseSendVerification = user => sendEmailVerification(user);
+
+window.jmLoadSiteData = async () => {
+  const snapshot = await getDoc(doc(db, "public", "site"));
+  window.jmFirestoreLoaded = true;
+  if(snapshot.exists()){
+    window.setJamiaData(window.merge(window.clone(window.DEFAULTS), snapshot.data()));
+    window.renderAll();
+    window.loadPhoto();
+  }
+};
+
+window.jmFirebaseSaveSiteData = async data => {
+  const user = auth.currentUser;
+  if(!user || !user.emailVerified || user.email !== ADMIN_EMAIL){
+    throw new Error("Sign in with the verified administrator account before saving.");
+  }
+  const cleanData = JSON.parse(JSON.stringify(data));
+  delete cleanData.admin;
+  await setDoc(doc(db, "public", "site"), cleanData);
+};
+
+window.jmFirebaseAuthReady = new Promise(resolve => {
+  onAuthStateChanged(auth, user => {
+    window.jmFirebaseUser = user && user.emailVerified && user.email === ADMIN_EMAIL ? user : null;
+    if(window.jmFirebaseUser && window.jmShowAdminBar) window.jmShowAdminBar();
+    resolve(true);
+  });
+});
+window.jmFirebaseAuthReady.then(async () => {
+  try { await window.jmLoadSiteData(); }
+  catch(error) { console.warn("Could not load Jamia Masjid data from Firestore:", error); }
+});
+</script>
+\n</body>
 </html>
