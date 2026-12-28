@@ -42,7 +42,7 @@
   "whatsappShow": "+91 80955 39792",
   "email": "jamiamasjid@gmail.com",
   "imam": "Mufti Salman Qasmi",
-  "upi": "jamiamasjid@upi",
+  "upi": "QR919448382786-1047@unionbankofindia",
   "upiName": "Jamia Masjid Madiwala",
   "bank": {
     "name": "Jamia Masjid Madiwala",
@@ -110,8 +110,8 @@
   "photoVer": "",
   "admin": {
     "user": "admin",
-    "salt": "kcRDHbbRCdcaoN9iljyGKg==",
-    "hash": "aL9UusNf1kkL3CFDycRuNgGSz1nohfQUEn6RB2M7t10=",
+    "salt": "i1M13qeWcxMqBvq+DI8dQA==",
+    "hash": "EcmVey6uA1uoahOILJWUhrnkfx7t6hTrBT05lVBRBWA=",
     "iter": 150000
   }
 }
