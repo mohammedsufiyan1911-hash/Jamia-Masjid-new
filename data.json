@@ -5,8 +5,8 @@
   "mapQuery": "Jamia Masjid Madiwala Bangalore",
   "prayers": {
     "Fajr": {
-      "azan": "5:35 AM",
-      "jamaat": "6:05 AM"
+      "azan": "5:40 AM",
+      "jamaat": "6:10 AM"
     },
     "Dhuhr": {
       "azan": "1:00 PM",
@@ -17,8 +17,8 @@
       "jamaat": "4:45 PM"
     },
     "Maghrib": {
-      "azan": "6:03 PM",
-      "jamaat": "6:07 PM"
+      "azan": "6:06 PM",
+      "jamaat": "6:09 PM"
     },
     "Isha": {
       "azan": "8:15 PM",
@@ -29,7 +29,7 @@
     "azan": "12:30 PM",
     "jamaat": "2:00 PM"
   },
-  "sunrise": "6:30 AM",
+  "sunrise": "6:35 AM",
   "sehriEnds": "5:15 AM",
   "iftar": "6:00 PM",
   "extras": [
