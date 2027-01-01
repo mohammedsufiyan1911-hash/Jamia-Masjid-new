@@ -652,8 +652,6 @@ nav .links a{flex:0 0 auto}
         <div class="row"><span>Branch</span><b id="bBranch">Madiwala</b></div>
         <div class="row"><span>Account number</span><b id="bNo">0000 0000 0000</b></div>
         <div class="row"><span>IFSC</span><b id="bIfsc">XXXX0000000</b></div>
-        <div class="row"><span>UPI ID</span><b id="bUpi">QR919448382786-1047@unionbankofindia</b></div>
-        <div class="btns"><a class="btn" id="payBtn" href="#">Pay Now</a><button class="btn gold" onclick="copyUpi()">Copy UPI ID</button></div>
       </div>
       <div class="card qr" id="qrCard">
         <div id="qrHolder"></div>
@@ -924,9 +922,9 @@ function renderAll(){
 
   /* donation */
   $("bAcc").textContent = D.bank.name; $("bBank").textContent = D.bank.bank; $("bBranch").textContent = D.bank.branch;
-  $("bNo").textContent = D.bank.no; $("bIfsc").textContent = D.bank.ifsc; $("bUpi").textContent = D.upi;
+  $("bNo").textContent = D.bank.no; $("bIfsc").textContent = D.bank.ifsc;
   const upiUrl = payLink();
-  $("payBtn").href = upiUrl; $("payBtn2").href = upiUrl;
+  $("payBtn2").href = upiUrl;
   const qrSrc = pendingQR || (D.qrImage ? D.qrImage + (D.qrVer ? "?v=" + encodeURIComponent(D.qrVer) : "")
     : "https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=" + encodeURIComponent(upiUrl));
   if(qrSrc !== lastQR){
@@ -976,10 +974,6 @@ function renderAll(){
   tick();
 }
 
-function copyUpi(){
-  const done = () => alert("UPI ID copied: " + D.upi);
-  if(navigator.clipboard){ navigator.clipboard.writeText(D.upi).then(done, done); } else { done(); }
-}
 
 
 /* Donation payment guard: only launch a payment app when a real UPI ID is configured. */
@@ -995,7 +989,7 @@ function startDonation(event){
   window.location.href = url;
 }
 document.addEventListener("DOMContentLoaded", () => {
-  ["payBtn","payBtn2"].forEach(id => {
+  ["payBtn2"].forEach(id => {
     const el = document.getElementById(id);
     if(el) el.addEventListener("click", startDonation);
   });
