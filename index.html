@@ -732,6 +732,8 @@ const DEFAULTS = {
   upiName: "Jamia Masjid Madiwala",
   bank: { name:"Jamia Masjid Madiwala", bank:"Union Bank of India", branch:"Madiwala", no:"520101029941047", ifsc:"UBIN0912280" },
   qrImage: "", qrVer: "",
+  /* Exact text inside the bank's printed QR. Do not edit any character: it is signed. */
+  upiLink: "upi://pay?pa=QR919448382786-1047@unionbankofindia&pn=JAMIA%20MASJID&cu=INR&tr=FINACLE_QRCODE&mc=0000&mode=02&purpose=00&sign=MEQCIBNTY2yHXJid06VnCQ4jWVb6nLPvW7Pm5XuHBYHIT73MAiALfc1ayvvKcJq+BXRHQdZzkg1k2BJiWU48jbnsawbXvg==",
 
   facilities: [
     ["🕌","Five Daily Prayers","With jamaat, men's section"],
@@ -889,6 +891,14 @@ function loadPhoto(){
   tryNext();
 }
 
+/* Use the bank's signed QR string exactly, as long as it belongs to the current UPI ID. */
+function payLink(){
+  const raw = String(D.upiLink || "").trim();
+  const m = raw.match(/^upi:\/\/pay\?(?:.*&)?pa=([^&]+)/i);
+  if(m && m[1].toLowerCase() === String(D.upi).trim().toLowerCase()) return raw;
+  return "upi://pay?pa=" + encodeURIComponent(D.upi) + "&pn=" + encodeURIComponent(D.upiName || D.name) + "&cu=INR";
+}
+
 /* ---------- main render ---------- */
 let lastMap = "", lastQR = "";
 function renderAll(){
@@ -915,7 +925,7 @@ function renderAll(){
   /* donation */
   $("bAcc").textContent = D.bank.name; $("bBank").textContent = D.bank.bank; $("bBranch").textContent = D.bank.branch;
   $("bNo").textContent = D.bank.no; $("bIfsc").textContent = D.bank.ifsc; $("bUpi").textContent = D.upi;
-  const upiUrl = "upi://pay?pa=" + encodeURIComponent(D.upi) + "&pn=" + encodeURIComponent(D.upiName) + "&cu=INR";
+  const upiUrl = payLink();
   $("payBtn").href = upiUrl; $("payBtn2").href = upiUrl;
   const qrSrc = pendingQR || (D.qrImage ? D.qrImage + (D.qrVer ? "?v=" + encodeURIComponent(D.qrVer) : "")
     : "https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=" + encodeURIComponent(upiUrl));
@@ -980,8 +990,7 @@ function startDonation(event){
     alert("Online payment is not configured yet. Please ask the masjid admin to enter and save the correct UPI ID in Admin → Bank & Donations.");
     return;
   }
-  const url = "upi://pay?pa=" + encodeURIComponent(upi) +
-    "&pn=" + encodeURIComponent(D.upiName || D.name || "Jamia Masjid") + "&cu=INR";
+  const url = payLink();
   event.preventDefault();
   window.location.href = url;
 }
@@ -1201,6 +1210,7 @@ function panelHTML(){
   + '<details><summary>Donation &amp; bank</summary><div class="in">'
   +   fld("Account name","bank.name") + fld("Bank","bank.bank") + fld("Branch","bank.branch") + fld("Account number","bank.no") + fld("IFSC","bank.ifsc")
   +   fld("UPI ID","upi","name@bank") + fld("Name shown in UPI app","upiName")
+  +   fld("Full text from the bank QR (used by Pay Now)","upiLink","upi://pay?pa=...")
   +   '<div class="fl"><span>UPI QR image (leave empty to auto-generate from the UPI ID)</span><input type="file" accept="image/*" id="qrFile"><div class="row2"><button type="button" class="ab d" data-a2="qrClear">Use auto QR</button></div></div>'
   + '</div></details>'
 
