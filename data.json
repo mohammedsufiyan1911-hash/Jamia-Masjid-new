@@ -31,7 +31,7 @@
   },
   "sunrise": "6:35 AM",
   "sehriEnds": "5:15 AM",
-  "iftar": "6:00 PM",
+  "iftar": "6:03 PM",
   "extras": [
     "Jumu'ah Azaan: 12:30 PM",
     "Jumu'ah Jamaat: 2:00 PM",
@@ -43,7 +43,7 @@
   "email": "jamiamasjid@gmail.com",
   "imam": "Mufti Salman Qasmi",
   "upi": "QR919448382786-1047@unionbankofindia",
-  "upiName": "Jamia Masjid Madiwala",
+  "upiName": "Jamia Masjid",
   "bank": {
     "name": "Jamia Masjid Madiwala",
     "bank": "Union Bank of India",
@@ -53,6 +53,7 @@
   },
   "qrImage": "",
   "qrVer": "",
+  "upiLink": "upi://pay?pa=QR919448382786-1047@unionbankofindia&pn=JAMIA%20MASJID&cu=INR&tr=FINACLE_QRCODE&mc=0000&mode=02&purpose=00&sign=MEQCIBNTY2yHXJid06VnCQ4jWVb6nLPvW7Pm5XuHBYHIT73MAiALfc1ayvvKcJq+BXRHQdZzkg1k2BJiWU48jbnsawbXvg==",
   "facilities": [
     [
       "🧕",
@@ -83,11 +84,6 @@
       "🅿️",
       "Parking",
       "Space for two and four wheelers"
-    ],
-    [
-      "🤝",
-      "Zakat & Welfare",
-      "Support for those in need"
     ]
   ],
   "ramadanTable": [],
