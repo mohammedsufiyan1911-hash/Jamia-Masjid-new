@@ -650,8 +650,8 @@ nav .links a{flex:0 0 auto}
         <div class="row"><span>Account name</span><b id="bAcc">Jamia Masjid Madiwala</b></div>
         <div class="row"><span>Bank</span><b id="bBank">Union Bank of India</b></div>
         <div class="row"><span>Branch</span><b id="bBranch">Madiwala</b></div>
-        <div class="row"><span>Account number</span><b id="bNo">0000 0000 0000</b></div>
-        <div class="row"><span>IFSC</span><b id="bIfsc">XXXX0000000</b></div>
+        <div class="row"><span>Account number</span><b id="bNo">520101029941047</b></div>
+        <div class="row"><span>IFSC</span><b id="bIfsc">UBIN0912280</b></div>
       </div>
       <div class="card qr" id="qrCard">
         <div id="qrHolder"></div>
@@ -747,10 +747,7 @@ const DEFAULTS = {
   ],
   ramadanTable: [],      // rows like {day:"1", date:"09 Feb 2027", sehri:"5:20 AM", iftar:"6:38 PM"}
   hijriOffset: 0,        // -1, 0 or +1 day, to match local moon sighting
-  photoVer: "",
-
-  /* Admin login. Stored as a salted PBKDF2 hash, never the password itself. */
-  admin: { user:"admin", salt:"i1M13qeWcxMqBvq+DI8dQA==", hash:"EcmVey6uA1uoahOILJWUhrnkfx7t6hTrBT05lVBRBWA=", iter:150000 }
+  photoVer: ""
 };
 
 const MONTHS = [
@@ -1022,16 +1019,6 @@ window.loadPhoto = loadPhoto;
 window.setJamiaData = value => { D = value; window.D = D; };
 window.D = D;
 
-const b64 = buf => { let s = ""; new Uint8Array(buf).forEach(x => s += String.fromCharCode(x)); return btoa(s); };
-const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-async function pbkdf2(pw, saltB64, iter){
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
-  return b64(await crypto.subtle.deriveBits({name:"PBKDF2", salt:unb64(saltB64), iterations:iter, hash:"SHA-256"}, key, 256));
-}
-async function checkLogin(user, pw){
-  const a = D.admin, h = await pbkdf2(pw, a.salt, a.iter);
-  return user.trim().toLowerCase() === String(a.user).toLowerCase() && h === a.hash;
-}
 const store = {
   get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
   set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} },
@@ -1324,7 +1311,6 @@ function validate(){
   ORDER.forEach(n => { chk("prayers."+n+".azan", NAMES[n]+" azaan"); chk("prayers."+n+".jamaat", NAMES[n]+" jamaat"); });
   chk("jumuah.azan", "Jumu'ah azaan"); chk("jumuah.jamaat", "Jumu'ah jamaat"); chk("sunrise", "Sunrise (Fajr highlight end)"); chk("sehriEnds", "Sehri"); chk("iftar", "Iftar");
   if(!String(D.name).trim()) bad.push("Masjid name");
-  if(!D.admin.user.trim()) bad.push("Admin username");
   return bad;
 }
 const utf8b64 = str => { let s = ""; new TextEncoder().encode(str).forEach(x => s += String.fromCharCode(x)); return btoa(s); };
@@ -1382,6 +1368,7 @@ async function publish(){
     const saved = ["Website details (timings, contact, bank, facilities, notices)"];
     if(photoDirty && pendingPhoto){ D.photoVer = String(Date.now()); await put("masjid.jpg", pendingPhoto.split(",")[1], "Update masjid photo"); photoDirty = false; saved.push("Masjid photo"); }
     if(qrDirty && pendingQR){ D.qrImage = "qr.png"; D.qrVer = String(Date.now()); await put("qr.png", pendingQR.split(",")[1], "Update UPI QR"); qrDirty = false; saved.push("UPI QR image"); }
+    delete D.admin; /* never publish old login data */
     const text = JSON.stringify(D, null, 2);
     const res = await put("data.json", utf8b64(text), "Update website details");
     dirty = false; store.del("jm_draft");
